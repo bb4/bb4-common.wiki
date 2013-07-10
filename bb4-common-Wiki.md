@@ -1,0 +1,15 @@
+This java library provides common source for all bb4 projects. 
+
+The main features provided are:
+   - internationalization
+   - concurrency
+   - mathematical expressions
+   - math utilities like functions, nice cutpoints, complex numbers, linear algebra 
+   - basic string formatting
+   - simple geometry like locations and boxes 
+   - performance profiling through instrumentation
+   - parsing and manipulating of xml documents
+
+The artifacts have been deployed to [Sonatype](https://oss.sonatype.org), so you do not need to build with the source directly.
+
+Contact BarryBecker4<at>yahoo.com if you have questions.
