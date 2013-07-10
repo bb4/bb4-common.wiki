@@ -12,4 +12,4 @@ The main features provided are:
 
 The artifacts have been deployed to [Sonatype](https://oss.sonatype.org), so you do not need to build with the source directly.
 
-Contact BarryBecker4<at>yahoo.com if you have questions.
+Contact BarryBecker4&lt;at&gt;yahoo.com if you have questions.
