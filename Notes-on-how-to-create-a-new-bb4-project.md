@@ -12,6 +12,6 @@ Here are the steps I followed.
    - publish the artifacts and promote them
    - note: all this only needed to be done once. The creation of successive bb4 projects was much less effort.
 1. Followed this [article on Gradle Sonatype deployment](http://jedicoder.blogspot.com/2011/11/automated-gradle-project-deployment-to.html) to find out to automatically sign the artifacts and deploy them to the staging repo with gradle.
-1. Run 'gradle uploadArchives' to publish signed artifacts to the sonatype repo. My credentials are stored in box.net.
+1. Run 'gradle publishArtifacts' to publish signed artifacts to the sonatype repo. My credentials are stored in box.net.
 1. Go to https://oss.sonatype.org and promote staged artifacts to release artifacts so that other projects can add dependencies like 'com.barrybecker4:bb4-common:1.x'  and retrieve them from 'https://oss.sonatype.org/content/repositories/releases'. The artifacts can be browsed at https://oss.sonatype.org/content/repositories/releases/com/barrybecker4/bb4-XXX/X.X/
 1. In the applets project hosted on projectlocker, replace the dependencies with the jar from sonatype, remove the subproject and its references (like the one in settings.gradle at the root).
