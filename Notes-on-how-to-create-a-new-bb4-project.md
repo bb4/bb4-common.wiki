@@ -1,9 +1,10 @@
 These are the steps I followed to create a new bb4 opensource module from code that I had hosted in a large gradle muli-project repository hosted by [ProjectLocker](http://projectlocker.com/). ProjectLocker suited my purposes very well for a long time, but now that I want to open-source by game/puzzle/simulation code it makes sense to migrate it to GitHub and separate it out until standalone projects with dependencies and published artifacts. 
 
 Here are the steps I followed.
-1 I researched ways to migrate subprojects from the multip-project subversion repo to git so that the history could be maintained, but in the end it seemed like too much trouble, so I just created new git repos.
-1 Followed the [Sonatype OSS Mevaen Repo guide](https://docs.sonatype.org/display/Repository/Sonatype+OSS+Maven+Repository+Usage+Guide) in order to 
+ 1 I researched ways to migrate subprojects from the multip-project subversion repo to git so that the history could be maintained, but in the end it seemed like too much trouble, so I just created new git repos.
+ 2 Followed the [Sonatype OSS Mevaen Repo guide](https://docs.sonatype.org/display/Repository/Sonatype+OSS+Maven+Repository+Usage+Guide) in order to 
    - setup a sonattype account
    - submit a Jira ticket
-   - 
-1 Followed this [article on Gradle Sonatype deployment](http://jedicoder.blogspot.com/2011/11/automated-gradle-project-deployment-to.html) to find out to automatically sign the artifacts and deploy them to the staging repo with gradle.
+   - create a ghb key pair
+   - publish the artifacts and promote them
+ 3 Followed this [article on Gradle Sonatype deployment](http://jedicoder.blogspot.com/2011/11/automated-gradle-project-deployment-to.html) to find out to automatically sign the artifacts and deploy them to the staging repo with gradle.
