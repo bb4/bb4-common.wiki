@@ -8,7 +8,7 @@ Here are the steps I followed.
    - cloned that repo locally and added the files from the projectlocker repo
 1. Followed the [Sonatype OSS Mevaen Repo guide](https://docs.sonatype.org/display/Repository/Sonatype+OSS+Maven+Repository+Usage+Guide) in order to 
    - setup a sonattype account
-   - submit a [Jira ticket](https://issues.sonatype.org/browse/OSSRH)
+   - submit a [Jira ticket](https://issues.sonatype.org/browse/OSSRH) so that I can have a place to publish the project artifacts
    - create a ghb key pair
    - publish the artifacts and promote them
 1. Followed this [article on Gradle Sonatype deployment](http://jedicoder.blogspot.com/2011/11/automated-gradle-project-deployment-to.html) to find out to automatically sign the artifacts and deploy them to the staging repo with gradle.
