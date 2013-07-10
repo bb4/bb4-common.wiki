@@ -4,6 +4,8 @@ Here are the steps I followed.
 
 1. I researched ways to migrate subprojects from the multip-project subversion repo to git so that the history could be maintained, but in the end it seemed like too much trouble, so I just created new git repos.
 1. Followed this [article on how to create a new Github project](https://help.github.com/articles/create-a-repo)
+   - Checked 'create README' and java .gitignore so those files would be in the initial repo.
+   - cloned that repo locally and added the files from the projectlocker repo
 1. Followed the [Sonatype OSS Mevaen Repo guide](https://docs.sonatype.org/display/Repository/Sonatype+OSS+Maven+Repository+Usage+Guide) in order to 
    - setup a sonattype account
    - submit a Jira ticket
