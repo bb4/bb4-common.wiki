@@ -12,3 +12,5 @@ Here are the steps I followed.
    - create a ghb key pair
    - publish the artifacts and promote them
 1. Followed this [article on Gradle Sonatype deployment](http://jedicoder.blogspot.com/2011/11/automated-gradle-project-deployment-to.html) to find out to automatically sign the artifacts and deploy them to the staging repo with gradle.
+1. Run 'gradle uploadArchives' to publish signed artifacts to the sonatype repo. My credentials are stored in box.net.
+1. Go to https://oss.sonatype.org and promote staged artifacts to release artifacts so that other projects can add dependencies like 'com.barrybecker4:bb4-common:1.x'  and retrieve them from 'https://oss.sonatype.org/content/repositories/releases'
