@@ -5,7 +5,7 @@ Here are the steps I followed.
 1. Followed this [article on how to create a new Github project](https://help.github.com/articles/create-a-repo). I researched ways to migrate subprojects from the multi-project subversion repo to git so that the history could be maintained, but in the end it seemed like too much trouble, so I just created new git repositories.
    - Checked 'create README' and java .gitignore so those files would be in the initial repo.
    - cloned that repo locally and added the files from the projectlocker repo
-1. Followed the [Sonatype OSS Mevaen Repo guide](https://docs.sonatype.org/display/Repository/Sonatype+OSS+Maven+Repository+Usage+Guide) in order to 
+1. Followed the [Sonatype OSS Meven Repo guide](https://docs.sonatype.org/display/Repository/Sonatype+OSS+Maven+Repository+Usage+Guide) in order to 
    - setup a sonattype account
    - submit a [Jira ticket](https://issues.sonatype.org/browse/OSSRH) so that I can have a place to publish the project artifacts
    - create a ghb key pair
