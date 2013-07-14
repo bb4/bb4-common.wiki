@@ -15,3 +15,6 @@ Here are the steps I followed.
 1. Run 'gradle publishArtifacts' to publish signed artifacts to the sonatype repo. My credentials are stored in box.net.
 1. Go to https://oss.sonatype.org and promote staged artifacts to release artifacts so that other projects can add dependencies like 'com.barrybecker4:bb4-common:1.x'  and retrieve them from 'https://oss.sonatype.org/content/repositories/releases'. The artifacts can be browsed at https://oss.sonatype.org/content/repositories/releases/com/barrybecker4/bb4-XXX/X.X/
 1. In the applets project hosted on projectlocker, replace the dependencies with the jar from sonatype, remove the subproject and its references (like the one in settings.gradle at the root).
+
+Additional notes and gotchas
+* When building with SNAPSHOTS in gradle, I found it necessary to use --refresh dependencies in order to be sure that the most recent snapshot was pulled from the Sonatype repo.
