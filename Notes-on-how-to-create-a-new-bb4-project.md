@@ -1,6 +1,6 @@
 These are the steps I followed to create a new bb4 opensource module from code that I had in a large gradle muli-project subversion repository hosted by [ProjectLocker](http://projectlocker.com/). ProjectLocker suited my purposes very well for a long time, but now that I want to open-source by game/puzzle/simulation code it makes sense to migrate it to GitHub and separate it out until standalone projects with dependencies and published artifacts. 
 
-Here are the steps I followed.
+Here are the steps I followed. Many of these steps only need to be done the first time.
 
 1. Followed this [article on how to create a new Github project](https://help.github.com/articles/create-a-repo). I researched ways to migrate subprojects from the multi-project subversion repository to git so that the history could be maintained, but in the end it seemed like too much trouble, so I just created new git repositories on GitHub.
    - Checked 'create README' and java .gitignore so those files would be in the initial repository.
