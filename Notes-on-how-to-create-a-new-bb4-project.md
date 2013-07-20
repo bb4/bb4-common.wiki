@@ -2,7 +2,7 @@ These are the steps I followed to create a new bb4 opensource module from code t
 
 Here are the steps I followed.
 
-1. Followed this [article on how to create a new Github project](https://help.github.com/articles/create-a-repo). I researched ways to migrate subprojects from the multi-project subversion repository to git so that the history could be maintained, but in the end it seemed like too much trouble, so I just created new git repositories.
+1. *first time only* Followed this [article on how to create a new Github project](https://help.github.com/articles/create-a-repo). I researched ways to migrate subprojects from the multi-project subversion repository to git so that the history could be maintained, but in the end it seemed like too much trouble, so I just created new git repositories.
    - Checked 'create README' and java .gitignore so those files would be in the initial repository.
    - cloned that repo locally and added the files from the projectlocker repo
 1. Followed the [Sonatype OSS Maven Repo guide](https://docs.sonatype.org/display/Repository/Sonatype+OSS+Maven+Repository+Usage+Guide) in order to 
