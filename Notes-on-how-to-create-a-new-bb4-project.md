@@ -2,7 +2,7 @@ These are the steps I followed to create a new bb4 opensource module from code t
 
 Here are the steps I followed.
 
-1. *first time only* Followed this [article on how to create a new Github project](https://help.github.com/articles/create-a-repo). I researched ways to migrate subprojects from the multi-project subversion repository to git so that the history could be maintained, but in the end it seemed like too much trouble, so I just created new git repositories.
+1. Followed this [article on how to create a new Github project](https://help.github.com/articles/create-a-repo). I researched ways to migrate subprojects from the multi-project subversion repository to git so that the history could be maintained, but in the end it seemed like too much trouble, so I just created new git repositories on GitHub.
    - Checked 'create README' and java .gitignore so those files would be in the initial repository.
    - cloned that repo locally and added the files from the projectlocker repo
 1. Followed the [Sonatype OSS Maven Repo guide](https://docs.sonatype.org/display/Repository/Sonatype+OSS+Maven+Repository+Usage+Guide) in order to 
@@ -11,10 +11,14 @@ Here are the steps I followed.
    - created a GHB key pair
    - publish the artifacts and promote them
    - note: all this only needed to be done once. The creation of successive bb4 projects was much less effort.
+1. Created new project in GitHub.
 1. Followed this [article on Gradle Sonatype deployment](http://jedicoder.blogspot.com/2011/11/automated-gradle-project-deployment-to.html) to find out to automatically sign the artifacts and deploy them to the staging repo with gradle.
 1. Run 'gradle publishArtifacts' to publish signed artifacts to the sonatype repo. My credentials are stored in box.net.
 1. Go to https://oss.sonatype.org and promote staged artifacts to release artifacts so that other projects can add dependencies like 'com.barrybecker4:bb4-common:1.x'  and retrieve them from 'https://oss.sonatype.org/content/repositories/releases'. The artifacts can be browsed at https://oss.sonatype.org/content/repositories/releases/com/barrybecker4/bb4-XXX/X.X/
-1. In the applets project hosted on projectlocker, replace the dependencies with the jar from sonatype, remove the subproject and its references (like the one in settings.gradle at the root).
+1. In the applets project hosted on projectlocker
+   * replaced the dependencies with the jar from sonatype
+   * removed the subproject and its references (like the one in settings.gradle at the root).
+   * update the jar references in the html properties file used for deployment (in buildSource).
 
 Additional notes and gotchas
 * When building with SNAPSHOTS in gradle, I found it necessary to use --refresh dependencies in order to be sure that the most recent snapshot was pulled from the Sonatype repo.
