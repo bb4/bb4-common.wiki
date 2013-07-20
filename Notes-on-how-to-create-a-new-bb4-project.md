@@ -7,11 +7,12 @@ Here are the steps I followed. Many of these steps only need to be done the firs
    - Cloned that repo locally and added the files from the projectlocker repo
    - In the build.gradle file update the version (so something like '1.1' or appropriate) and
 apply from: 'https://raw.github.com/barrybecker4/bb4-common/master/bb4.gradle'
+   - run a local gradle build before committing and pushing.
 1. Followed the [Sonatype OSS Maven Repo guide](https://docs.sonatype.org/display/Repository/Sonatype+OSS+Maven+Repository+Usage+Guide) in order to 
    - setup a sonattype account
    - submit a [Jira ticket](https://issues.sonatype.org/browse/OSSRH) so that I can have a place to publish the project artifacts.
    - created a GHB key pair
-   - publish the artifacts and promote them
+   - publish the artifacts and promote them. If the version has -SNAPHOT in the name, then the artifact will go to the snapshot repo instead of the release repo.
    - note: all this only needed to be done once. The creation of successive bb4 projects was much less effort.
 1. Created new project in GitHub.
 1. Followed this [article on Gradle Sonatype deployment](http://jedicoder.blogspot.com/2011/11/automated-gradle-project-deployment-to.html) to find out to automatically sign the artifacts and deploy them to the staging repo with gradle.
