@@ -1,4 +1,4 @@
-These are the steps I followed to create a new bb4 opensource module from code that I had hosted in a large gradle muli-project repository hosted by [ProjectLocker](http://projectlocker.com/). ProjectLocker suited my purposes very well for a long time, but now that I want to open-source by game/puzzle/simulation code it makes sense to migrate it to GitHub and separate it out until standalone projects with dependencies and published artifacts. 
+These are the steps I followed to create a new bb4 opensource module from code that I had in a large gradle muli-project subversion repository hosted by [ProjectLocker](http://projectlocker.com/). ProjectLocker suited my purposes very well for a long time, but now that I want to open-source by game/puzzle/simulation code it makes sense to migrate it to GitHub and separate it out until standalone projects with dependencies and published artifacts. 
 
 Here are the steps I followed.
 
@@ -7,8 +7,8 @@ Here are the steps I followed.
    - cloned that repo locally and added the files from the projectlocker repo
 1. Followed the [Sonatype OSS Maven Repo guide](https://docs.sonatype.org/display/Repository/Sonatype+OSS+Maven+Repository+Usage+Guide) in order to 
    - setup a sonattype account
-   - submit a [Jira ticket](https://issues.sonatype.org/browse/OSSRH) so that I can have a place to publish the project artifacts
-   - create a ghb key pair
+   - submit a [Jira ticket](https://issues.sonatype.org/browse/OSSRH) so that I can have a place to publish the project artifacts.
+   - created a GHB key pair
    - publish the artifacts and promote them
    - note: all this only needed to be done once. The creation of successive bb4 projects was much less effort.
 1. Followed this [article on Gradle Sonatype deployment](http://jedicoder.blogspot.com/2011/11/automated-gradle-project-deployment-to.html) to find out to automatically sign the artifacts and deploy them to the staging repo with gradle.
