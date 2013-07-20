@@ -5,8 +5,10 @@ Here are the steps I followed. Many of these steps only need to be done the firs
 1. Followed this [article on how to create a new Github project](https://help.github.com/articles/create-a-repo). I researched ways to migrate subprojects from the multi-project subversion repository to git so that the history could be maintained, but in the end it seemed like too much trouble, so I just created new git repositories on GitHub.
    - Checked 'create README' and java .gitignore so those files would be in the initial repository.
    - Cloned that repo locally and added the files from the projectlocker repo
-   - In the build.gradle file update the version (so something like '1.1' or appropriate) and
-apply from: 'https://raw.github.com/barrybecker4/bb4-common/master/bb4.gradle'
+   - In the build.gradle file 
+      - update the version (so something like '1.1' or appropriate) 
+      - add group = 'com.barrybecker4'
+      - apply from: 'https://raw.github.com/barrybecker4/bb4-common/master/bb4.gradle'
    - run a local gradle build before committing and pushing.
 1. Followed the [Sonatype OSS Maven Repo guide](https://docs.sonatype.org/display/Repository/Sonatype+OSS+Maven+Repository+Usage+Guide) in order to 
    - setup a sonattype account
