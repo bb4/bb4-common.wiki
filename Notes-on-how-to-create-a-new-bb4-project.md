@@ -10,6 +10,8 @@ Here are the steps I followed. Many of these steps only need to be done the firs
       - add group = 'com.barrybecker4'
       - apply from: 'https://raw.github.com/barrybecker4/bb4-common/master/bb4.gradle'
    - run a local gradle build before committing and pushing.
+   - run gradle idea and open in Intellij
+   - commit and push to github repo
 1. Followed the [Sonatype OSS Maven Repo guide](https://docs.sonatype.org/display/Repository/Sonatype+OSS+Maven+Repository+Usage+Guide) in order to 
    - setup a sonattype account
    - submit a [Jira ticket](https://issues.sonatype.org/browse/OSSRH) so that I can have a place to publish the project artifacts.
