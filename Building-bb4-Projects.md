@@ -4,13 +4,10 @@ If you have not already done so, install the following
 * [Java Development Kit JDK](http://www.oracle.com/technetwork/java/javase/downloads/index.html). Make sure you get the JDK and not the JRE. 1.6 or higher will work. After installing set the JAVA_HOME environment variable to point to the install location.
 * [Git](http://git-scm.com/) - When installing you should be able to just accept all the defaults. Though not required, you should consider creating your own GitHub account. 
 * [Gradle](http://www.gradle.org/) - Follow the [installation instructions](http://www.gradle.org/docs/current/userguide/installation.html).
+* [Intellij IDEA](http://www.jetbrains.com/idea/download/) - The free community edition is fine. Eclipse will work also, but Intellij is a better IDE.
 
-I. Building requires java,  intellij, gradle.
- - Install java JDK 1.6 or higher from http://www.oracle.com/technetwork/java/javase/downloads.
- - Install Tortoise SVN (1.7 or higher from http://tortoisesvn.net/)
- - Install Intellij (free community edition version. 12.x or higher from http://www.jetbrains.com/idea/)
- - Install gradle 1.6 or higher (http://www.gradle.org/)
-
+Once you have the prerequisites, these are the step to build.
+1. Clone the git repository using a command like 'git clone 
 II. Get the source
     1. Create a java_projects/applets directory.
        You can name the directory anything, but the instructions will assume this name.
