@@ -9,10 +9,13 @@ If you have not already done so, install the following
 
 ### Building
 Once you have the prerequisites, these are the step to build.
-1 Clone the git repository using a command like 'git clone https://github.com/barrybecker4/bb4-common.git'
-1 Run "gradle build" at the root. This will compile and test all the code.
-1 Run "gradle tasks" to see what tasks are available. If its not a library project, there should be tasks that will run applications directly. Also try running "gradle --gui" to open an application showing all gradle tasks.
-1 If you want to view and edit files in Intellij, run "gradle idea". Next, open Intellij IDEA and open the top level folder containing the bb4 project. All gradle tasks can be run from within Intellij (using JetGradle on the right).
+1.  Clone the git repository using a command like 'git clone https://github.com/barrybecker4/bb4-common.git'
+1. Run "gradle build" at the root. This will compile and test all the code.
+1. Run "gradle tasks" to see what tasks are available. If its not a library project, there should be tasks that will run applications directly. Also try running "gradle --gui" to open an application showing all gradle tasks.
+1. If you want to view and edit files in Intellij, run "gradle idea". Next, open Intellij IDEA and open the top level folder containing the bb4 project. All gradle tasks can be run from within Intellij (using JetGradle on the right).
+
+1. kljhkj
+1. lk;lkl;k
 
 ### Additional notes
 * If you are an admin and have permissions to release new versions (rare), then you will need to specify your credentials in a ~/.gradle/gradle.properties files. This file should not be checked into version control.
