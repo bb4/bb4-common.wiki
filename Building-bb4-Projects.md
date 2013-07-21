@@ -18,10 +18,9 @@ Once you have the prerequisites, these are the step to build.
 * If you are an admin and have permissions to release new versions (rare), then you will need to specify your credentials in a ~/.gradle/gradle.properties files. This file should not be checked into version control.
 * Intellij hints
    - If you change gradle configuration, you may need to run "gradle cleanIdea idea" to make sure Intellij configuration is up to date.
- - Update Project Structure | Project SDK so that the JDK points to the install location of your JDK. This usually happens automatically.
- - In Intellij | project structure, select SDK and compiler output path to be something like "output"
- - In Intellij | settings |compiler, verify ?*.au is in the patterns list,
+   - Update Project Structure | Project SDK so that the JDK points to the install location of your JDK. This usually happens automatically.
+   - In Intellij | project structure, select SDK and compiler output path to be something like "output"
+   - In Intellij | settings |compiler, verify ?*.au is in the patterns list,
    and -ea (fenable assertions) is in the JVM param list.
- - All runable classes can be run or debugged from within intellij by right clicking on them.
- 
-Contact barrybecker4<at>yahoo.com if you have questions or comments.
+   - All runable classes can be run or debugged from within intellij by right clicking on them.
+* Contact barrybecker4<at>yahoo.com if you have questions or comments.
