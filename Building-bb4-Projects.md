@@ -2,7 +2,7 @@ These are detailed instructions on how to build bb4 projects.
 
 ### Prerequisites
 If you have not already done so, install the following
-* [Java Development Kit JDK](http://www.oracle.com/technetwork/java/javase/downloads/index.html). Make sure you get the JDK and not the JRE. 1.6 or higher will work. After installing set the JAVA_HOME environment variable to point to the install location.
+* [Java SE Development Kit (JDK)](http://www.oracle.com/technetwork/java/javase/downloads/index.html). Make sure you get the JDK and not the JRE. 1.6 or higher will work. After installing set the JAVA_HOME environment variable to point to the install location.
 * [Git](http://git-scm.com/) - When installing you should be able to just accept all the defaults. Though not required, you should consider creating your own GitHub account. 
 * [Gradle](http://www.gradle.org/) - Follow the [installation instructions](http://www.gradle.org/docs/current/userguide/installation.html).
 * [Intellij IDEA](http://www.jetbrains.com/idea/download/) - The free community edition is fine. Eclipse will work also, but Intellij is a better IDE.
