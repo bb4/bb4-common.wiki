@@ -25,6 +25,6 @@ Here are the steps I followed. Many of these steps only need to be done the firs
    * replaced the dependencies with the jar from sonatype
    * removed the subproject and its references (like the one in settings.gradle at the root).
    * update the jar references in the html properties file used for deployment (in buildSource).
-1. During development all projects will use SNAPSHOT releases. When it comes time to acutally release a final version, remove the SNAPSHOT from the version, 'do gradle publishArtifacts', then in sonatype, close the jira.
+1. During development all projects will use SNAPSHOT releases. When it comes time to acutally release a final version, remove the SNAPSHOT from the version, 'do gradle publishArtifacts', then in [sonatype](https://oss.sonatype.org), go to staging repositories and close (then drop) the repository.
 Additional notes and gotchas
 * When building with SNAPSHOTS in gradle, I found it necessary to use --refresh dependencies in order to be sure that the most recent snapshot was pulled from the Sonatype repo.
