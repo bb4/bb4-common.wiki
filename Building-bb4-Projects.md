@@ -26,5 +26,5 @@ Once you have the prerequisites, these are the step to build.
    - In Intellij | project structure, select SDK and compiler output path to be something like "output"
    - In Intellij | settings |compiler, verify ?*.au is in the patterns list,
    and -ea (fenable assertions) is in the JVM param list.
-   - All runable classes can be run or debugged from within intellij by right clicking on them.
+   - All runnable classes can be run or debugged from within intellij by right clicking on them.
 * Contact barrybecker4<at>yahoo.com if you have questions or comments.
