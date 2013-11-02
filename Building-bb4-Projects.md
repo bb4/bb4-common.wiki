@@ -30,7 +30,7 @@ Once you have the prerequisites, these are the step to build.
 * Linux tips:
    - Install oracle java. As root, save or move the downloaded jdk1.7.tar.gz to the installation location (e.g. /usr/local/java). Install with tar -xzvf jdk1.7.tar.gz.
    - Install Intellij community edition. As root, save or move the downloaded idealC-<version>.tar.gz to the installation location (e.g. /usr/local/IDEA). Install with tar -xzvf idealC-<version>.tar.gz.
-   - Set JAVA_HOME and add to path. Most applications that use java will look for it in JAVA_HOME. Adding executables to your path means you can run them without specifying the full path. Try adding the following to your ~/.bashrc file and then run source .bashrc. Make sure the locations and jdk version match what you have installed.
+   - Set JAVA_HOME and add to path. Most applications that use java will look for it in JAVA_HOME. Adding executables to your path means you can run them without specifying the full path. Try adding the following to your ~/.bashrc file and then run source .bashrc. Make sure the locations and jdk version match what you have installed.<br>
 <code>export JAVA_HOME=/usr/local/java/jdk1.7.0_45</code>
 <code>export PATH=$HOME/.local/bin:$HOME/bin:$JAVA_HOME/bin:/usr/local/IDEA/idea-IC-129.1359/bin:$PATH</code>
    - If it says you do not have permission to execute a file, as root, enter "chmod +x <filename>" to add executable permission.
