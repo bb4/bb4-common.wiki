@@ -28,7 +28,7 @@ Once you have the prerequisites, these are the step to build.
    and -ea (fenable assertions) is in the JVM param list.
    - All runnable classes can be run or debugged from within intellij by right clicking on them.
 * Linux tips:
-   - Install oracle java. As root, save or move the downloaded jdk1.7.tar.gz to the installation location (e.g. /usr/local/java). Install with tar -xzvf jdk1.7.tar.gz.
+   - Install oracle java. As root, save or move the downloaded jdk1.7.tar.gz to the installation location (e.g. /usr/local/java). Install with <code>tar -xzvf jdk1.7.tar.gz</code>.
    - Install Intellij community edition. As root, save or move the downloaded idealC-<version>.tar.gz to the installation location (e.g. /usr/local/IDEA). Install with <code>tar -xzvf idealC-<version>.tar.gz</code>.
    - Set JAVA_HOME and add to path. Most applications that use java will look for it in JAVA_HOME. Adding executables to your path means you can run them without specifying the full path. Try adding the following to your ~/.bashrc file and then run source .bashrc. Make sure the locations and jdk version match what you have installed.<br>
 <code>export JAVA_HOME=/usr/local/java/jdk1.7.0_45</code>
