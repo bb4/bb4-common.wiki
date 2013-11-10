@@ -15,7 +15,7 @@ Once you have the prerequisites, these are the step to build.
 1. Run "gradle tasks" to see what tasks are available. If its not a library project, there should be tasks that will run applications directly. Also try running "gradle --gui" to open an application showing all gradle tasks.
 1. If you want to view and edit files in Intellij, run "gradle idea". Next, open Intellij IDEA and open the top level folder containing the bb4 project. 
    If you see a message about an unregistered git root, this is easy to fix, by just clicking "configure" and adding the root.
-   All gradle tasks can be run from within Intellij (using JetGradle on the right). It's possible that you will have to configure gradle in Intellij initially. To do so, point the gradle project to the build.gradle file, and check the option to use the gradle wrapper. Also set the service directory to <code>&gt;path to bb4 project&lt;/.gradle</code>.
+   All gradle tasks can be run from within Intellij (using JetGradle on the right). It's possible that you will have to configure gradle in Intellij initially. To do so, point the gradle project to the build.gradle file, and check the option to use the gradle wrapper. Also set the service directory to <code>&lt;path to bb4 project&gt;/.gradle</code>.
 
 
 ### Additional notes
