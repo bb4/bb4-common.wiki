@@ -17,7 +17,7 @@ Once you have the prerequisites, these are the step to build.
    If you see a message about an unregistered git root, this is easy to fix, by just clicking "configure" and adding the root.
    All gradle tasks can be run from within Intellij (using JetGradle on the right). It's possible that you will have to configure gradle in Intellij initially. To do so, point the gradle project to the build.gradle file, and check the option to use the gradle wrapper. Also set the service directory to <code>&lt;path to bb4 project&gt;/.gradle</code>.
 
-### Releasing
+### Releasing New Versions
 * Each module is versioned. During development SNAPSHOT versions are used.
 * When ready to release, remove the -SNAPSHOT suffix from the version and push the artifacts to the Sonatype maven repository for general consumption.
 * Prior to release, while SNAPSHOTs are being used, the flow will go something like this. When you need to update one of the framework modules (e.g. core, ui, etc) use <br>
@@ -25,6 +25,7 @@ Once you have the prerequisites, these are the step to build.
 to build and publish the SNAPSHOT version. Then to build the downstream dependent module(s) use<br>
  <code>gradle clean build idea --refresh-dependencies</code><br>
 The idea task will rebuild Intellij project files, and --refresh-dependencies ensures that you get the artifact just deployed and not a cached version.
+
 ### Additional notes
 * If you are an admin and have permissions to release new versions (rare), then you will need to specify your credentials in a ~/.gradle/gradle.properties files. This file should not be checked into version control.
 * Intellij hints
