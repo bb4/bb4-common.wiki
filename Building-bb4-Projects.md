@@ -2,25 +2,25 @@ These are detailed instructions on how to build bb4 projects.
 
 ### Prerequisites
 If you have not already done so, install the following
-* [Java SE Development Kit (JDK)](http://www.oracle.com/technetwork/java/javase/downloads/index.html). Make sure you get the 1.7 JDK (not the JRE) or later. After installing set the JAVA_HOME environment variable to point to the install location. Setting JAVA_HOME is not strictly necessary, but it will save you fro having to tell Intellij where it is later.
-* [Git](http://git-scm.com/) - When installing you should be able to just accept all the defaults. Though not required, you should consider creating your own GitHub account. I think it is simpler to install Git instead of the Windows GitHub app though both should work - since GitHub has git.exe, but it puts it in a strange place.
+* [Java SE Development Kit (JDK)](http://www.oracle.com/technetwork/java/javase/downloads/index.html). Make sure you get the 1.7 JDK (not the JRE) or later. After installing set the JAVA_HOME environment variable to point to the install location. Setting JAVA_HOME is not strictly necessary, but it will save you from having to tell Intellij where it is later.
+* [Git](http://git-scm.com/) - When installing, you should be able to just accept all the defaults. Though not required, you should consider creating your own GitHub account. I think it is simpler to install Git instead of the Windows GitHub app, though both should work - since GitHub has git.exe, but it puts it in a strange place.
 * The bb4 projects now use the Gradle wrapper, so gradle does not have to be explicitly installed.
 * [Intellij IDEA](http://www.jetbrains.com/idea/download/) - The free community edition is fine. Eclipse will work also, but Intellij is a better IDE.
 
 ### Building
-Once you have the prerequisites, these are the step to build.
+Once you have the prerequisites, these are the steps to build.
 
 1. Clone the git repository using a command like 'git clone https://github.com/barrybecker4/bb4-common.git'. You can also clone using the Windows GitHub app, if you have it, or clicking the clone to desktop button in GitHub. 
 1. Run "gradle build" at the root. This will compile and test all the code.
-1. Run "gradle tasks" to see what tasks are available. If its not a library project, there should be tasks that will run applications directly. Also try running "gradle --gui" to open an application showing all gradle tasks.
+1. Run "gradle tasks" to see what tasks are available. If it is not a library project, there should be tasks that will run applications directly. Also try running "gradle --gui" to open an application showing all gradle tasks.
 1. If you want to view and edit files in Intellij, run "gradle idea". Next, open Intellij IDEA and open the top level folder containing the bb4 project. 
    If you see a message about an unregistered git root, this is easy to fix, by just clicking "configure" and adding the root.
    All gradle tasks can be run from within Intellij (using JetGradle on the right). It's possible that you will have to configure gradle in Intellij initially. To do so, point the gradle project to the build.gradle file, and check the option to use the gradle wrapper. Also set the service directory to <code>&lt;path to bb4 project&gt;/.gradle</code>.
 
 ### Releasing New Versions
-* Each module is versioned. During development SNAPSHOT versions are used.
+* Each module is versioned. During development, SNAPSHOT versions are used.
 * When ready to release, remove the -SNAPSHOT suffix from the version and push the artifacts to the Sonatype maven repository for general consumption.
-* Prior to release, while SNAPSHOTs are being used, the flow will go something like this. When you need to update one of the framework modules (e.g. core, ui, etc) use <br>
+* Prior to release, while SNAPSHOTs are being used, the flow will go something like this: When you need to update one of the framework modules (e.g. core, ui, etc) use <br>
  <code>gradle clean build publishArtifacts</code><br>
 to build and publish the SNAPSHOT version. Then to build the downstream dependent module(s) use<br>
  <code>gradle clean build idea --refresh-dependencies</code><br>
