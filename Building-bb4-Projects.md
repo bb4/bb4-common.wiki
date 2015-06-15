@@ -19,7 +19,7 @@ Once you have the prerequisites, these are the steps to build.
 
 ### Releasing New Versions
 * Each module is versioned. During development, SNAPSHOT versions are used.
-* When ready to release, remove the -SNAPSHOT suffix from the version and push the artifacts to the Sonatype maven repository for general consumption.
+* When ready to release, remove the -SNAPSHOT suffix from the version (in gradle file) and push the artifacts to the Sonatype maven repository for general consumption (if you have the authorization to do so - see below).
 * Prior to release, while SNAPSHOTs are being used, the flow will go something like this: When you need to update one of the framework modules (e.g. core, ui, etc) use <br>
  <code>gradle clean build publishArtifacts</code><br>
 to build and publish the SNAPSHOT version. Then to build the downstream dependent module(s) use<br>
@@ -33,8 +33,8 @@ The idea task will rebuild Intellij project files, and --refresh-dependencies en
    - Update Project Structure | Project SDK so that the JDK points to the install location of your JDK. This usually happens automatically.
    - In Intellij | project structure, select SDK and compiler output path to be something like "output"
    - In Intellij | settings |compiler, verify ?*.au is in the patterns list,
-   and -ea (fenable assertions) is in the JVM param list.
-   - All runnable classes can be run or debugged from within intellij by right clicking on them.
+   and -ea (enable assertions) is in the JVM param list.
+   - All runnable classes can be run or debugged from within Intellij by right clicking on them.
 * Linux tips:
    - Install oracle java. As root, save or move the downloaded jdk1.7.tar.gz to the installation location (e.g. /usr/local/java). Install with <code>tar -xzvf jdk1.7.tar.gz</code>.
    - Install Intellij community edition. As root, save or move the downloaded idealC-<version>.tar.gz to the installation location (e.g. /usr/local/IDEA). Install with <code>tar -xzvf idealC-<version>.tar.gz</code>.
@@ -42,4 +42,5 @@ The idea task will rebuild Intellij project files, and --refresh-dependencies en
 <code>export JAVA_HOME=/usr/local/java/jdk1.7.0_45</code>
 <code>export PATH=$HOME/.local/bin:$HOME/bin:$JAVA_HOME/bin:/usr/local/IDEA/idea-IC-129.1359/bin:$PATH</code>
    - If it says you do not have permission to execute a file, as root, enter "chmod +x <filename>" to add executable permission.
+   - If using cygwin you may need to run "dos2unix" on the gradlew file before it will work.
 * Contact barrybecker4<at>yahoo.com if you have questions or comments.
