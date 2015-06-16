@@ -31,7 +31,8 @@ The idea task will rebuild Intellij project files, and --refresh-dependencies en
 * Intellij hints
    - If you change gradle configuration, you may need to run "gradle cleanIdea idea" to make sure Intellij configuration is up to date.
    - Update Project Structure | Project SDK so that the JDK points to the install location of your JDK. This usually happens automatically.
-   - In Intellij | project structure, select SDK and compiler output path to be something like "output"
+   - In Intellij | project structure, select SDK and compiler output path to be something like "output".
+   - If there are red errors in the code, go into project structure | libraries. Select them all and do right click "add to modules".
    - In Intellij | settings |compiler, verify ?*.au is in the patterns list,
    and -ea (enable assertions) is in the JVM param list.
    - All runnable classes can be run or debugged from within Intellij by right clicking on them.
