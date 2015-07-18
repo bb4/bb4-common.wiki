@@ -21,7 +21,7 @@ Once you have the prerequisites, these are the steps to build.
 * Each module is versioned. During development, SNAPSHOT versions are used.
 * When ready to release, remove the -SNAPSHOT suffix from the version (in gradle file) and push the artifacts to the Sonatype maven repository for general consumption (if you have the authorization to do so - see below).
 * Prior to release, while SNAPSHOTs are being used, the flow will go something like this: When you need to update one of the framework modules (e.g. core, ui, etc) use <br>
- <code>gradle clean build publishArtifacts</code><br>
+ <code>gradle clean build publishArtifacts --info</code><br>
 to build and publish the SNAPSHOT version. Then to build the downstream dependent module(s) use<br>
  <code>gradle clean build idea --refresh-dependencies</code><br>
 The idea task will rebuild Intellij project files, and --refresh-dependencies ensures that you get the artifact just deployed and not a cached version.
