@@ -1,4 +1,4 @@
-These are the steps I followed to create a new bb4 opensource module from code that I had in a large gradle muli-project subversion repository hosted by [ProjectLocker](http://projectlocker.com/). ProjectLocker suited my purposes very well for a long time, but now that I want to open-source by game/puzzle/simulation code it makes sense to migrate it to GitHub and separate it out until standalone projects with dependencies and published artifacts. There are still some incubating projects there as well as a project that builds the portion of my website that shows [all the applets](barrybecker4.com/applets).
+These are the steps I followed to create a new bb4 opensource module from code that I had in a large gradle muli-project subversion repository hosted by [ProjectLocker](http://projectlocker.com/). ProjectLocker suited my purposes very well for a long time, but now that I want to open-source by game/puzzle/simulation code, it makes sense to migrate it to GitHub and separate it out into standalone projects with dependencies and published artifacts. There are still some incubating projects there as well as a project that builds the portion of my website that shows [all the applets](barrybecker4.com/applets).
 
 Here are the steps I followed. Many of these steps only need to be done the first time.
 
@@ -25,6 +25,6 @@ Here are the steps I followed. Many of these steps only need to be done the firs
    * replaced the dependencies with the jar from sonatype
    * removed the subproject and its references (like the one in settings.gradle at the root).
    * update the jar references in the html properties file used for deployment (in buildSource).
-1. During development all projects will use SNAPSHOT releases. When it comes time to acutally release a final version, remove the SNAPSHOT from the version, 'do gradle publishArtifacts', then in [sonatype](https://oss.sonatype.org), go to staging repositories and close (then drop) the repository.
+1. During development all projects will use SNAPSHOT releases. When it comes time to actually release a final version, remove the SNAPSHOT from the version, 'do gradle publishArtifacts', then in [sonatype](https://oss.sonatype.org), go to staging repositories and close (then drop) the repository.
 Additional notes and gotchas
 * When building with SNAPSHOTS in gradle, I found it necessary to use <code>--refresh-dependencies</code> in order to be sure that the most recent snapshot was pulled from the Sonatype repo.
