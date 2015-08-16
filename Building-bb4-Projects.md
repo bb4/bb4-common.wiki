@@ -19,7 +19,7 @@ Once you have the prerequisites, these are the steps to build.
 
 ### Releasing New Versions
 * Each module is versioned. During development, SNAPSHOT versions are used.
-* When ready to release, remove the -SNAPSHOT suffix from the version (in gradle file) and push the artifacts to the [Sonatype](https://oss.sonatype.org/#welcome) maven repository for general consumption (if you have the authorization to do so - see below).
+* When ready to release, remove the -SNAPSHOT suffix from the version (in gradle file) and push the artifacts to the [Sonatype](https://oss.sonatype.org/#welcome) maven repository for general consumption (if you have the authorization to do so - see below). Once the staged jars have been published they need to be [promoted](http://central.sonatype.org/pages/releasing-the-deployment.html#close-and-drop-or-release-your-staging-repository) on Sonatype.
 * Prior to release, while SNAPSHOTs are being used, the flow will go something like this: When you need to update one of the framework modules (e.g. core, ui, etc) use <br>
  <code>gradle clean build publishArtifacts --info</code><br>
 to build and publish the SNAPSHOT version. Then to build the downstream dependent module(s) use<br>
