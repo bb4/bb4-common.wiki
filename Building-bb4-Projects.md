@@ -10,7 +10,9 @@ If you have not already done so, install the following
 ### Building
 Once you have the prerequisites, these are the steps to build.
 
-1. Clone the git repository using a command like git `clone https://github.com/barrybecker4/bb4-common.git` You can also clone using the Windows GitHub app, if you have it, or clicking the clone to desktop button in GitHub. 
+1. Clone the git repository using a command like 
+`git clone https://github.com/barrybecker4/bb4-common.git` 
+You can also clone using the Windows GitHub app, if you have it, or clicking the clone to desktop button in GitHub. 
 1. Run "gradle build" at the root. This will compile and test all the code.
 1. Run "gradle tasks" to see what tasks are available. If it is not a library project, there should be tasks that will run applications directly. Also try running "gradle --gui" to open an application showing all gradle tasks.
 1. If you want to view and edit files in Intellij, run "gradle idea". Next, open Intellij IDEA and open the top level folder containing the bb4 project. 
