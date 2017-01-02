@@ -25,8 +25,8 @@ You can also clone using the Windows GitHub app, if you have it, or clicking the
 * Prior to release, while SNAPSHOTs are being used, the flow will go something like this: When you need to update one of the framework modules (e.g. core, ui, etc) use <br>
  <code>./gradlew clean build test publishArtifacts --info</code><br>
 to build and publish the SNAPSHOT version. Then to build the downstream dependent module(s) use<br>
- <code>gradlew clean build idea --refresh-dependencies</code><br>
-The idea task will rebuild Intellij project files, and --refresh-dependencies ensures that you get the artifact just deployed and not a cached version.
+ <code>./gradlew clean build idea --refresh-dependencies</code><br>
+The idea task will rebuild Intellij project files, and --refresh-dependencies ensures that you get the artifact just deployed and not a cached version. If it happens to be a scala project using sbt, then the command is `sbt update compile test`
 
 ### Additional notes
 * If you are an admin and have permissions to release new versions (rare), then you will need to specify your credentials in a ~/.gradle/gradle.properties files. This file should not be checked into version control. The contents are in KeyPass and the secring.gpg is in box.net.
