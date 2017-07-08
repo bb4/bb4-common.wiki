@@ -47,4 +47,6 @@ The idea task will rebuild Intellij project files, and --refresh-dependencies en
 <code>export PATH=$HOME/.local/bin:$HOME/bin:$JAVA_HOME/bin:/usr/local/IDEA/idea-IC-129.1359/bin:$PATH</code>
    - If it says you do not have permission to execute a file, as root, enter `chmod +x <filename>` to add executable permission.
    - If using cygwin you may need to run `dos2unix` on the gradlew file before it will work.
+* Jenkins tips. It is possible to setup jenkins as a build server. This can automatically build and deploy modules whenever git checkins are made. I did this, but had a few minor issues.
+   - On windows, it uses C:\Windows\System32\config\systemprofile for user.home instead of ~. I could not find a way to change it.
 * Contact barrybecker4\<at\>yahoo.com if you have questions or comments.
