@@ -15,7 +15,7 @@ Once you have the prerequisites, these are the steps to build.
 You can also clone using the Windows GitHub app, if you have it, or clicking the "clone to desktop" button in GitHub. 
 1. Run `gradlew` at the root. This will compile and test all the code. If in linux or cygwin or bitBash use `./gradlew`
 1. Run `gradlew tasks` to see what tasks are available. If it is not a library project, there should be tasks that will run applications directly. Also try running `gradlew --gui` to open an application showing all gradle tasks.
-1. If you want to view and edit files in Intellij, run `gradle idea`. Next, open Intellij IDEA and open the top level folder containing the bb4 project. It is also possible to open the project by just to opening the build.gradle file in Intellij.
+1. If you want to view and edit files in Intellij, run `gradle idea`. Next, open Intellij IDEA and open the top level folder containing the bb4 project. It is also possible to open the project by just opening the build.gradle file in Intellij.
    If you see a message about an unregistered git root, this is easy to fix, by just clicking "configure" and adding the root.
    All gradle tasks can be run from within Intellij (using Gradle window on the right). It's possible that you will have to configure gradle in Intellij initially. To do so, point the gradle project to the build.gradle file, and check the option to use the gradle wrapper. Also set the service directory to <code>&lt;path to bb4 project&gt;/.gradle</code>.
 
