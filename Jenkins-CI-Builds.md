@@ -7,3 +7,5 @@ To use [Jenkins](https://jenkins.io/), follow these one time steps:
  - Create pipeline projects for each repository
 
 Once Jenkins is running, any checkin to any repository should kick off a CI build and automatically run down-stream builds as well.
+
+On Windows, there is a Jenkins service that needs to be running. Usually it starts automatically, but if http://localhost:8082/ is not accessible, check that it is running.
