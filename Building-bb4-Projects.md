@@ -2,7 +2,7 @@ These are detailed instructions on how to build bb4 projects.
 
 ### Prerequisites
 If you have not already done so, install the following
-* [Java SE Development Kit (JDK)](http://www.oracle.com/technetwork/java/javase/downloads/index.html). Make sure you get the 1.7 JDK (not the JRE) or later. After installing set the JAVA_HOME environment variable to point to the install location. Setting JAVA_HOME is not strictly necessary, but it will save you from having to tell Intellij where it is later.
+* [Java SE Development Kit (JDK)](http://www.oracle.com/technetwork/java/javase/downloads/index.html). Make sure you get the 1.8 JDK (not the JRE) or later. After installing, set the JAVA_HOME environment variable to point to the install location. Setting JAVA_HOME is not strictly necessary, but it will save you from having to tell Intellij where it is later.
 * [Git](http://git-scm.com/) - When installing, you should be able to just accept all the defaults. Though not required, you should consider creating your own GitHub account. I think it is simpler to install Git instead of the Windows GitHub app, though both should work. The GitHub app has git.exe, but it puts it in a strange place.
 * [Intellij IDEA](http://www.jetbrains.com/idea/download/) - The free community edition is fine. Eclipse will work also, but Intellij is a better IDE.
 The bb4 projects use gradle to build, but you do not need to install anything because the Gradle wrapper is used. It will automatically download the required version.
@@ -10,7 +10,7 @@ The bb4 projects use gradle to build, but you do not need to install anything be
 ### Building
 Once you have the prerequisites, these are the steps to build.
 
-1. Clone the git repository using a command like 
+1. Clone the git repository using 
 `git clone https://github.com/barrybecker4/bb4-common.git` 
 You can also clone using the Windows GitHub app, if you have it, or clicking the "clone to desktop" button in GitHub. 
 1. Run `gradlew` at the root. This will compile and test all the code. If in linux or cygwin or bitBash use `./gradlew`
@@ -23,7 +23,7 @@ You can also clone using the Windows GitHub app, if you have it, or clicking the
 * Each module is versioned. During development, SNAPSHOT versions are used.
 * When ready to release, remove the -SNAPSHOT suffix from the version (in gradle file) and push the artifacts to the [Sonatype](https://oss.sonatype.org/#welcome) maven repository for general consumption (if you have the authorization to do so - see below). 
 * Once the staged jars have been published they need to be [promoted](http://central.sonatype.org/pages/releasing-the-deployment.html#close-and-drop-or-release-your-staging-repository) on Sonatype. On the "staging repositories" tab, look for "com.barrybecker4". Close it in order do validation, then release it to the wild if everything is OK.
-* Prior to release, while SNAPSHOTs are being used, the flow will go something like this: When you need to update one of the framework modules (e.g. core, ui, etc) use <br>
+* Prior to release, while SNAPSHOTs are being used, the flow will go something like this: When you need to update one of the framework modules (e.g. common, ui, etc) use <br>
  `./gradlew clean build test publishArtifacts --info`<br>
 to build and publish the SNAPSHOT version. Then to build the downstream dependent module(s) use<br>
  `./gradlew clean build idea --refresh-dependencies`<br>
@@ -40,10 +40,10 @@ The idea task will rebuild Intellij project files, and --refresh-dependencies en
    and -ea (enable assertions) is in the JVM param list.
    - All runnable classes can be run or debugged from within Intellij by right clicking on them.
 * Linux tips:
-   - Install oracle java. As root, save or move the downloaded jdk1.7.tar.gz to the installation location (e.g. /usr/local/java). Install with <code>tar -xzvf jdk1.7.tar.gz</code>.
+   - Install oracle java. As root, save or move the downloaded jdk1.7.tar.gz to the installation location (e.g. /usr/local/java). Install with <code>tar -xzvf jdk1.8.tar.gz</code>.
    - Install Intellij community edition. As root, save or move the downloaded idealC-<version>.tar.gz to the installation location (e.g. /usr/local/IDEA). Install with <code>tar -xzvf idealC-<version>.tar.gz</code>.
    - Set JAVA_HOME and add to path. Most applications that use java will look for it in JAVA_HOME. Adding executables to your path means you can run them without specifying the full path. Try adding the following to your ~/.bashrc file and then run source .bashrc. Make sure the locations and jdk version match what you have installed.<br>
-<code>export JAVA_HOME=/usr/local/java/jdk1.7.0_45</code><br/>
+<code>export JAVA_HOME=/usr/local/java/jdk1.8.0_45</code><br/>
 <code>export PATH=$HOME/.local/bin:$HOME/bin:$JAVA_HOME/bin:/usr/local/IDEA/idea-IC-129.1359/bin:$PATH</code>
    - If it says you do not have permission to execute a file, as root, enter `chmod +x <filename>` to add executable permission.
    - If using cygwin you may need to run `dos2unix` on the gradlew file before it will work.
