@@ -48,5 +48,5 @@ The idea task will rebuild Intellij project files, and --refresh-dependencies en
    - If it says you do not have permission to execute a file, as root, enter `chmod +x <filename>` to add executable permission.
    - If using cygwin you may need to run `dos2unix` on the gradlew file before it will work.
 * Jenkins tips. It is possible to setup jenkins as a build server. This can automatically build and deploy modules whenever git checkins are made. I did this, but had a few minor issues.
-   - On windows, it uses C:\Windows\System32\config\systemprofile for user.home instead of ~. I could not find a way to change it. This means that the gradle.properties with the private key needs to go here in order to publish through jenkins.
+   - On windows, it uses C:\Windows\System32\config\systemprofile for user.home instead of ~. I could not find a way to change it. This means that the .gradle/gradle.properties with the private key needs to go here in order to publish through jenkins.
 * Contact barrybecker4\<at\>gmail.com if you have questions or comments.
