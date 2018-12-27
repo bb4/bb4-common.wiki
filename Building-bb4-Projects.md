@@ -32,6 +32,7 @@ The idea task will rebuild Intellij project files, and --refresh-dependencies en
 
 ### Additional notes
 * If you are an admin and have permissions to release new versions (rare), then you will need to specify your credentials in a ~/.gradle/gradle.properties file. This file should not be checked into version control. The contents are in KeyPass and the secring.gpg is in box.net.
+* If deploying to barrybecker4.com, follow the [readme in the applets project](https://github.com/bb4/applets).
 * Intellij trouble shooting tips
    - If you change gradle configuration, you may need to run `gradlew cleanIdea idea` to make sure Intellij configuration is up to date. I think this may not be needed in new versions of Intellij.
    - Update Project Structure | Project SDK so that the JDK points to the install location of your JDK. This usually happens automatically.
