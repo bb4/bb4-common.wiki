@@ -18,7 +18,7 @@ You can also clone using the Windows GitHub app, if you have it, or clicking the
 1. Run `gradlew tasks` to see what tasks are available. If it is not a library project, there should be tasks that will run applications directly. Also try running `gradlew --gui` to open an application showing all gradle tasks.
 1. If you want to view and edit files in Intellij, run `gradle idea`. Next, open Intellij IDEA and open the top level folder containing the bb4 project. It is also possible to open the project by just opening the build.gradle file in Intellij.
    If you see a message about an unregistered git root, this is easy to fix, by just clicking "configure" and adding the root.
-   All gradle tasks can be run from within Intellij (using Gradle window on the right). It's possible that you will have to configure gradle in Intellij initially. To do so, point the gradle project to the build.gradle file, and check the option to use the gradle wrapper. Also set the service directory to <code>&lt;path to bb4 project&gt;/.gradle</code>.
+   All gradle tasks can be run from within Intellij (using Gradle window on the right). It's possible that you will have to configure gradle in Intellij initially. To do so, point the gradle project to the build.gradle file, and check the option to use the gradle wrapper. Also set the service directory to <code>&lt;path-to-bb4-project&gt;/.gradle</code>.
 
 ### Releasing New Versions
 * Each module is versioned. During development, SNAPSHOT versions are used. 
@@ -33,7 +33,7 @@ The idea task will rebuild Intellij project files, and --refresh-dependencies en
 ### Deploying to a Website
 From 2000 to 2016, I deployed my projects to [my website](http://barrybecker4.com/) using applets and java-webstart using the applets project repository. However, in recent years browsers have dropped support for applets, and recent version of Java have even dropped support for java-webstart. As a result I now just deploy html and a zip file for each project independently.  This new method is simpler to implement, but add a little more complexity for the user. They need to first download a zip file, and then run a specified command. Not too hard, but harder than just clicking the link and having it run.
 
-All the bb4 projects, that are not library projects, now can use the gradle "deploy" task to deploy to a "dist/bb4-\<project\>" directory. Then [Filezilla](https://filezilla-project.org/) (or similar tool) can be used to ftp the files to any website docroot.
+All the bb4 projects, that are not library projects, now can use the gradle "deploy" task to deploy to a "dist/bb4-&lt;project&gt;" directory. Then [Filezilla](https://filezilla-project.org/) (or similar tool) can be used to ftp the files to any website docroot.
 
 ### Additional notes
 * If you are an admin and have permissions to release new versions (rare), then you will need to specify your credentials in a ~/.gradle/gradle.properties file. This file should not be checked into version control. The contents are in KeyPass and the secring.gpg is in box.net.
