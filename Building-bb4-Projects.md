@@ -2,7 +2,7 @@ These are detailed instructions on how to build and release bb4 projects.
 
 ### Prerequisites
 If you have not already done so, install the following
-* [Java SE Development Kit (JDK)](http://www.oracle.com/technetwork/java/javase/downloads/index.html). Make sure you get the 1.8 JDK (not the JRE). Do not use a JDK later than 1.8 if you are planning to release it, as support for Applets and webstart has been dropped in later versions. After installing, set the JAVA_HOME environment variable to point to the install location. Setting JAVA_HOME is not strictly necessary, but it will save you from having to tell Intellij where it is later.
+* [Java SE Development Kit (JDK)](http://www.oracle.com/technetwork/java/javase/downloads/index.html). Make sure you get the 1.8 JDK (not the JRE). After installing, set the JAVA_HOME environment variable to point to the install location. Setting JAVA_HOME is not strictly necessary, but it will save you from having to tell Intellij where it is later.
 * [Git](http://git-scm.com/) - When installing, you should be able to just accept all the defaults. Though not required, you should consider creating your own GitHub account. I think it is simpler to install Git instead of the Windows GitHub app, though both should work. The GitHub app has git.exe, but it puts it in a strange place.
 * [Intellij IDEA](http://www.jetbrains.com/idea/download/) - The free community edition is fine. Eclipse will work also, but Intellij is a better IDE.
 The bb4 projects use gradle to build, but you do not need to install it because the Gradle wrapper is used. It will automatically download the required version.
