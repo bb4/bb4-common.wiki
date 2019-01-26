@@ -22,10 +22,12 @@ You can also clone using the Windows GitHub app, if you have it, or clicking the
 
 ### Releasing New Versions
 * Each module is versioned. During development, SNAPSHOT versions are used. 
-* When ready to release, remove the -SNAPSHOT suffix from the version (in gradle file) and push the artifacts to the [Sonatype](https://oss.sonatype.org/#welcome) maven repository for general consumption (if you have the authorization to do so - see below). Unlike a SNAPSHOT release, a final release cannot be changed once released.
+* When ready to release, remove the -SNAPSHOT suffix from the version (in gradle file) and push the artifacts to the [Sonatype](https://oss.sonatype.org/#welcome) maven repository for general consumption (if you have the authorization to do so - see below).<br>
+`./gradlew build publishArtifacts --info`<br>
+Unlike a SNAPSHOT release, a final release cannot be changed once released.
 * Once the staged jars have been published they need to be [promoted](http://central.sonatype.org/pages/releasing-the-deployment.html#close-and-drop-or-release-your-staging-repository) on Sonatype. On the "staging repositories" tab, look for "com.barrybecker4". Close it in order do validation, then release it to the wild if everything is OK.
 * Prior to release, while SNAPSHOTs are being used, the flow will go something like this: When you need to update one of the framework modules (e.g. common, ui, etc) use <br>
- `./gradlew clean build test publishArtifacts --info`<br>
+ `./gradlew build publishArtifacts --info`<br>
 to build and publish the SNAPSHOT version. Then to build the downstream dependent module(s) use<br>
  `./gradlew clean build idea --refresh-dependencies`<br>
 The idea task will rebuild Intellij project files, and --refresh-dependencies ensures that you get the artifact just deployed and not a cached version. If it happens to be a Scala project using sbt, then the command is `sbt update compile test`. If you are working within Intellij, you can get the new SNAPSHOT dependency by clicking on "refresh" in the gradle panel on the left of the IDE.
