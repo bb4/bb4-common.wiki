@@ -29,9 +29,10 @@ You can also clone using the Windows GitHub app, if you have it, or clicking the
 to build and publish the SNAPSHOT version. Then to build the downstream dependent module(s) use<br>
  `./gradlew clean build idea --refresh-dependencies`<br>
 The idea task will rebuild Intellij project files, and --refresh-dependencies ensures that you get the artifact just deployed and not a cached version. If it happens to be a Scala project using sbt, then the command is `sbt update compile test`. If you are working within Intellij, you can get the new SNAPSHOT dependency by clicking on "refresh" in the gradle panel on the left of the IDE.
+* After the release has been completed for all projects, bump the version number and add -SNAPSHOT to it again so that development can continue for the next release.
 
 ### Deploying to a Website
-From 2000 to 2016, I deployed my projects to [my website](http://barrybecker4.com/) using applets and java-webstart using the applets project repository. However, in recent years browsers have dropped support for applets, and recent version of Java have even dropped support for java-webstart. As a result I now just deploy html and a zip file for each project independently.  This new method is simpler to implement, but add a little more complexity for the user. They need to first download a zip file, and then run a specified command. Not too hard, but harder than just clicking the link and having it run.
+From 2000 to 2016, I deployed my projects to [my website](http://barrybecker4.com/) using applets and java-webstart using the applets project repository. However, in recent years browsers have dropped support for applets, and recent version of Java have even dropped support for java-webstart. As a result I now just deploy html and a zip file for each project independently using the gradle "deploy" task.  This new method is simpler to implement, but adds a little more complexity for the user. They need to first download a zip file, and then run a specified command. Not too hard, but harder than just clicking the link and having it run.
 
 All the bb4 projects, that are not library projects, now can use the gradle `deploy` task to deploy to a `dist/bb4-<project>` directory. Then [Filezilla](https://filezilla-project.org/) (or similar tool) can be used to ftp the files to any website docroot.
 
