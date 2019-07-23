@@ -39,7 +39,7 @@ From 2000 to 2016, I deployed my projects to [my website](http://barrybecker4.co
 All the bb4 projects, that are not library projects, now can use the gradle `deploy` task to deploy to a `dist/bb4-<project>` directory. Then [Filezilla](https://filezilla-project.org/) (or similar tool) can be used to ftp the files to any website docroot.
 
 ### Additional notes
-* If you are an admin and have permissions to release new versions (rare), then you will need to specify your credentials in a ~/.gradle/gradle.properties file. This file should not be checked into version control. The contents are in KeyPass and the secring.gpg is in box.net.
+* If you are an admin and have permissions to release new versions (rare), then you will need to specify your credentials in a ~/.gradle/gradle.properties file. This file should not be checked into version control. The contents are in KeyPass in Sonatype entry, and the secring.gpg is in box.net.
 * If deploying to barrybecker4.com, follow the [readme in the bb4-websote project](https://github.com/bb4/bb4-website).
 * Intellij trouble shooting tips
    - If you change gradle configuration, you may need to run `gradlew cleanIdea idea` to make sure Intellij configuration is up to date. I think this may not be needed in new versions of Intellij.
