@@ -2,7 +2,7 @@ These are detailed instructions on how to build and release bb4 projects.
 
 ### Prerequisites
 If you have not already done so, install the following
-* [Java SE Development Kit (JDK)](http://www.oracle.com/technetwork/java/javase/downloads/index.html). Make sure you get the 1.8 JDK (not the JRE). After installing, set the JAVA_HOME environment variable to point to the install location. Setting JAVA_HOME is not strictly necessary, but it will save you from having to tell Intellij where it is later.
+* [Java SE Development Kit (JDK)](http://www.oracle.com/technetwork/java/javase/downloads/index.html). Make sure you get the version 11+ JDK (not the JRE). After installing, set the JAVA_HOME environment variable to point to the install location. Setting JAVA_HOME is not strictly necessary, but it will save you from having to tell Intellij where it is later.
 * [Git](http://git-scm.com/) - When installing, you should be able to just accept all the defaults. Though not required, you should consider creating your own GitHub account. I think it is simpler to install Git instead of the Windows GitHub app, though both should work. The GitHub app has git.exe, but it puts it in a strange place.
 * [Intellij IDEA](http://www.jetbrains.com/idea/download/) - The free community edition is fine. Eclipse will work also, but Intellij is a better IDE.
 The bb4 projects use gradle to build, but you do not need to install it because the Gradle wrapper is used. It will automatically download the required version.
@@ -18,7 +18,7 @@ You can also clone using the Windows GitHub app, if you have it, or clicking the
 1. Run `gradlew tasks` to see what tasks are available. If it is not a library project, there should be tasks that will run applications directly. Also try running `gradlew --gui` to open an application showing all gradle tasks.
 1. If you want to view and edit files in Intellij, run `gradle idea`. Next, open Intellij IDEA and open the top level folder containing the bb4 project. It is also possible to open the project by just opening the build.gradle file in Intellij.
    If you see a message about an unregistered git root, this is easy to fix, by just clicking "configure" and adding the root.
-   All gradle tasks can be run from within Intellij (using Gradle window on the right). It's possible that you will have to configure gradle in Intellij initially. To do so, point the gradle project to the build.gradle file, and check the option to use the gradle wrapper. Also set the service directory to <code>&lt;path-to-bb4-project&gt;/.gradle</code>.
+   All Gradle tasks can be run from within Intellij (using Gradle window on the right). It's possible that you will have to configure Gradle in Intellij initially. To do so, point the gradle project to the build.gradle file, and check the option to use the gradle wrapper. Also set the service directory to <code>&lt;path-to-bb4-project&gt;/.gradle</code>.
 
 ### Releasing New Versions
 * Each module is versioned. During development, SNAPSHOT versions are used. 
@@ -34,7 +34,7 @@ The idea task will rebuild Intellij project files, and --refresh-dependencies en
 * After the release has been completed for all projects, bump the version number and add -SNAPSHOT to it again so that development can continue for the next release.
 
 ### Deploying to a Website
-From 2000 to 2016, I deployed my projects to [my website](http://barrybecker4.com/) using applets and java-webstart using the applets project repository. However, in recent years browsers have dropped support for applets, and recent version of Java have even dropped support for java-webstart. As a result I now just deploy html and a zip file for each project independently using the gradle "deploy" task.  This new method is simpler to implement, but adds a little more complexity for the user. They need to first download a zip file, and then run a specified command. Not too hard, but harder than just clicking the link and having it run.
+From 2000 to 2016, I deployed my projects to [my website](http://barrybecker4.com/) using applets and java-webstart. However, in recent years, browsers have dropped support for applets, and recent version of Java have even dropped support for java-webstart. As a result, I now just deploy html and a zip file for each project independently using the gradle "deploy" task.  This new method is simpler to implement, but adds a little more complexity for the user. They need to first download a zip file, unzip it, and then run a specified command. Not too hard, but harder than just clicking the link and having it run.
 
 All the bb4 projects, that are not library projects, now can use the gradle `deploy` task to deploy to a `dist/bb4-<project>` directory. Then [Filezilla](https://filezilla-project.org/) (or similar tool) can be used to ftp the files to any website docroot.
 
@@ -59,4 +59,19 @@ All the bb4 projects, that are not library projects, now can use the gradle `dep
    - If using cygwin you may need to run `dos2unix` on the gradlew file before it will work.
 * Jenkins tips. It is possible to setup jenkins as a build server. This can automatically build and deploy modules whenever git checkins are made. I did this, but had a few minor issues.
    - On windows, it uses C:\Windows\System32\config\systemprofile for user.home instead of ~. I could not find a way to change it. This means that the .gradle/gradle.properties with the private key needs to go here in order to publish through jenkins.
+* All the bb4 projects can be organized into a dependency hierarchy that looks something like this:
+                __bb4-common______
+              /                   \
+            bb4-ui             bb4-sound     bb4-A-star
+             |                  /  \_________________________
+        bb4-optimization      /     /    \            \      \
+          /          \      /      /      \            \      \
+    bb4-imageproc     \    /      /        \            \    bb4-adventure
+      |         bb4-experiments  /          \            \
+      |                         /            \            \
+      |                   bb4-puzzles  bb4-simulations   bb4-games                   
+     bb4-image-breeder     
+ 
+All modules are open-source projects in github (https://github.com/bb4)
+Pure library projects are bb4-common, bb4-ui, bb4-sound, bb4-A-star, bb4-optimization, bb4-imageproc
 * Contact barrybecker4\<at\>gmail.com if you have questions or comments.
