@@ -2,10 +2,10 @@ These are detailed instructions on how to build and release bb4 projects.
 
 ### Prerequisites
 If you have not already done so, install the following
-* [Java SE Development Kit (JDK)](http://www.oracle.com/technetwork/java/javase/downloads/index.html). Make sure you get the version 11+ JDK (not the JRE). After installing, set the JAVA_HOME environment variable to point to the install location. Setting JAVA_HOME is not strictly necessary, but it will save you from having to tell Intellij where it is later.
+* [Java SE Development Kit (JDK)](https://openjdk.java.net/projects/jdk/11/). Make sure you get the version 11+ JDK (not the JRE). After installing, set the JAVA_HOME environment variable to point to the install location. Setting JAVA_HOME is not strictly necessary, but it will save you from having to tell Intellij where it is later.
 * [Git](http://git-scm.com/) - When installing, you should be able to just accept all the defaults. Though not required, you should consider creating your own GitHub account. I think it is simpler to install Git instead of the Windows GitHub app, though both should work. The GitHub app has git.exe, but it puts it in a strange place.
 * [Intellij IDEA](http://www.jetbrains.com/idea/download/) - The free community edition is fine. Eclipse will work also, but Intellij is a better IDE.
-The bb4 projects use gradle to build, but you do not need to install it because the Gradle wrapper is used. It will automatically download the required version.
+The bb4 projects use [Gradle](https://gradle.org/) to build, but you do not need to install it because the Gradle wrapper is used. It will automatically download the required version.
 
 ### Building
 Once you have the prerequisites, these are the steps to build.
@@ -34,21 +34,21 @@ The idea task will rebuild Intellij project files, and --refresh-dependencies en
 * After the release has been completed for all projects, bump the version number and add -SNAPSHOT to it again so that development can continue for the next release.
 
 ### Deploying to a Website
-From 2000 to 2016, I deployed my projects to [my website](http://barrybecker4.com/) using applets and java-webstart. However, in recent years, browsers have dropped support for applets, and recent version of Java have even dropped support for java-webstart. As a result, I now just deploy html and a zip file for each project independently using the gradle "deploy" task.  This new method is simpler to implement, but adds a little more complexity for the user. They need to first download a zip file, unzip it, and then run a specified command. Not too hard, but harder than just clicking the link and having it run.
+From 2000 to 2016, I deployed my projects to [my website](http://barrybecker4.com/) using applets and java-webstart. However, in recent years, browsers have dropped support for applets, and recent versions of Java have even dropped support for java-webstart. As a result, I now just deploy html and a zip file for each project independently using the Gradle "deploy" task.  This new method is simpler to implement, but adds a little more complexity for the user. They need to first download a zip file, unzip it, and then run a specified command. Not too hard, but harder than just clicking the link and having it run.
 
 All the bb4 projects, that are not library projects, now can use the gradle `deploy` task to deploy to a `dist/bb4-<project>` directory. Then [Filezilla](https://filezilla-project.org/) (or similar tool) can be used to ftp the files to any website docroot.
 
 ### Additional notes
 * If you are an admin and have permissions to release new versions (rare), then you will need to specify your credentials in a ~/.gradle/gradle.properties file. This file should not be checked into version control. The contents are in KeyPass in Sonatype entry, and the secring.gpg is in box.net.
 * If deploying to barrybecker4.com, follow the [readme in the bb4-websote project](https://github.com/bb4/bb4-website).
-* Intellij trouble shooting tips
+* Intellij troubleshooting tips
    - If you change gradle configuration, you may need to run `gradlew cleanIdea idea` to make sure Intellij configuration is up to date. I think this may not be needed in new versions of Intellij.
    - Update Project Structure | Project SDK so that the JDK points to the install location of your JDK. This usually happens automatically.
    - In Intellij | project structure, select SDK and compiler output path to be something like "output".
-   - If there are red errors in the code, go into project structure | libraries. Select them all and do right click "add to modules".
+   - If there are red errors in the code, go into project structure | libraries. Select them all and do right-click "add to modules".
    - In Intellij | settings |compiler, verify ?*.au is in the patterns list,
    and -ea (enable assertions) is in the JVM param list.
-   - All runnable classes can be run or debugged from within Intellij by right clicking on them.
+   - All runnable classes can be run or debugged from within Intellij by right-clicking on them.
 * Linux tips:
    - Install oracle java. As root, save or move the downloaded jdk1.7.tar.gz to the installation location (e.g. /usr/local/java). Install with <code>tar -xzvf jdk1.8.tar.gz</code>.
    - Install Intellij community edition. As root, save or move the downloaded idealC-<version>.tar.gz to the installation location (e.g. /usr/local/IDEA). Install with <code>tar -xzvf idealC-<version>.tar.gz</code>.
@@ -60,16 +60,16 @@ All the bb4 projects, that are not library projects, now can use the gradle `dep
 * Jenkins tips. It is possible to setup jenkins as a build server. This can automatically build and deploy modules whenever git checkins are made. I did this, but had a few minor issues.
    - On windows, it uses C:\Windows\System32\config\systemprofile for user.home instead of ~. I could not find a way to change it. This means that the .gradle/gradle.properties with the private key needs to go here in order to publish through jenkins.
 * All the bb4 projects can be organized into a dependency hierarchy that looks something like this:
-                __bb4-common______
-              /                   \
-            bb4-ui             bb4-sound     bb4-A-star
-             |                  /  \_________________________
+   bb4-math      __bb4-common____
+           \   /                 \
+           bb4-ui             bb4-sound     bb4-A-star
+             |                  /  \_________________\_______
         bb4-optimization      /     /    \            \      \
-          /          \      /      /      \            \      \
-    bb4-imageproc     \    /      /        \            \    bb4-adventure
-      |         bb4-experiments  /          \            \
-      |                         /            \            \
-      |                   bb4-puzzles  bb4-simulations   bb4-games                   
+          /          \      /      /      \            \    bb4-adventure
+    bb4-imageproc     \    /      /        \            \    
+      |         bb4-experiments  /          \            \    bb4-expression
+      |                         /            \            \     /
+      |                   bb4-puzzles    bb4-games     bb4-simulations               
      bb4-image-breeder     
  
 All modules are open-source projects in github (https://github.com/bb4)
