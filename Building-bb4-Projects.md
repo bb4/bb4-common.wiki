@@ -30,7 +30,7 @@ Unlike a SNAPSHOT release, a final release cannot be changed once released.
  `./gradlew build publishArtifacts --info`<br>
 to build and publish the SNAPSHOT version. Then to build the downstream dependent module(s) use<br>
  `./gradlew clean build idea --refresh-dependencies`<br>
-The idea task will rebuild Intellij project files, and --refresh-dependencies ensures that you get the artifact just deployed and not a cached version. If it happens to be a Scala project using sbt, then the command is `sbt update compile test`. If you are working within Intellij, you can get the new SNAPSHOT dependency by clicking on "refresh" in the gradle panel on the left of the IDE.
+The idea task will rebuild Intellij project files, and --refresh-dependencies ensures that you get the artifact just deployed and not a cached version. If it happens to be a Scala project using sbt, then the command is `sbt update compile test`. If you are working within Intellij, you can get the new SNAPSHOT dependency by clicking on "refresh" in the gradle panel on the right side of the IDE.
 * After the release has been completed for all projects, bump the version number and add -SNAPSHOT to it again so that development can continue for the next release.
 
 ### Deploying to a Website
@@ -50,7 +50,7 @@ All the bb4 projects, that are not library projects, now can use the gradle `dep
    and -ea (enable assertions) is in the JVM param list.
    - All runnable classes can be run or debugged from within Intellij by right-clicking on them.
 * Linux tips:
-   - Install oracle java. As root, save or move the downloaded jdk1.7.tar.gz to the installation location (e.g. /usr/local/java). Install with <code>tar -xzvf jdk1.8.tar.gz</code>.
+   - Install OpenJdk java. As root, save or move the downloaded jdk1.11.tar.gz to the installation location (e.g. /usr/local/java). Install with <code>tar -xzvf jdk1.11.tar.gz</code>.
    - Install Intellij community edition. As root, save or move the downloaded idealC-<version>.tar.gz to the installation location (e.g. /usr/local/IDEA). Install with <code>tar -xzvf idealC-<version>.tar.gz</code>.
    - Set JAVA_HOME and add to path. Most applications that use java will look for it in JAVA_HOME. Adding executables to your path means you can run them without specifying the full path. Try adding the following to your ~/.bashrc file and then run source .bashrc. Make sure the locations and jdk version match what you have installed.<br>
 <code>export JAVA_HOME=/usr/local/java/jdk1.8.0_45</code><br/>
