@@ -9,3 +9,5 @@ To use [Jenkins](https://jenkins.io/), follow these one time steps:
 Once Jenkins is running, any checkin to any repository should kick off a CI build and automatically run down-stream builds as well.
 
 On Windows, there is a Jenkins service that needs to be running. Usually it starts automatically, but if http://localhost:8082/ is not accessible, check that it is running.
+
+Jenkins needs [access to your gradle.properties](https://whereisdarran.com/2016/02/where-to-put-the-gradle-properties-file-on-jenkins/) file with the credential information is so it can deploy artifacts to Sonatype. One way to do this (on Windows) is to put your gradle.properties file in `C:\Windows\System32\config\systemprofile\.gradle`. 
