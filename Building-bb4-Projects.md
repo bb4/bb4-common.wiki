@@ -60,6 +60,7 @@ All the bb4 projects, that are not library projects, now can use the gradle `dep
 * Jenkins tips. It is possible to setup jenkins as a build server. This can automatically build and deploy modules whenever git checkins are made. I did this, but had a few minor issues.
    - On windows, it uses C:\Windows\System32\config\systemprofile for user.home instead of ~. I could not find a way to change it. This means that the .gradle/gradle.properties with the private key needs to go here in order to publish through jenkins.
 * All the bb4 projects can be organized into a dependency hierarchy that looks something like this:
+```
    bb4-math      __bb4-common____
            \   /                 \
            bb4-ui             bb4-sound     bb4-A-star
@@ -70,8 +71,9 @@ All the bb4 projects, that are not library projects, now can use the gradle `dep
       |         bb4-experiments  /          \            \    bb4-expression
       |                         /            \            \     /
       |                   bb4-puzzles    bb4-games     bb4-simulations               
-     bb4-image-breeder     
+     bb4-image-breeder    
+``` 
  
 All modules are open-source projects in github (https://github.com/bb4)
-Pure library projects are bb4-common, bb4-ui, bb4-sound, bb4-A-star, bb4-optimization, bb4-imageproc
+Pure library projects are: bb4-common, bb4-math, bb4-expression, bb4-ui, bb4-sound, bb4-A-star, bb4-optimization, bb4-imageproc
 * Contact barrybecker4\<at\>gmail.com if you have questions or comments.
