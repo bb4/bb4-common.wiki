@@ -23,7 +23,7 @@ You can also clone using the Windows GitHub app, if you have it, or clicking the
 
 ### Releasing New Versions
 * Each module is versioned. During development, SNAPSHOT versions are used. 
-* When ready to release, remove the -SNAPSHOT suffix from the version (in gradle file) and push the artifacts to the [Sonatype](https://oss.sonatype.org/#welcome) maven repository for general consumption (if you have the authorization to do so - see below).<br>
+* When ready to release, remove the -SNAPSHOT suffix from the version (in gradle file) and push the artifacts to the [Sonatype](https://oss.sonatype.org/#welcome) maven repository for general consumption (if you have the authorization to do so - see below). Start with the most upstream module in dependency order (bb4-gradle).<br>
 `./gradlew build publishArtifacts --info`<br>
 Unlike a SNAPSHOT release, a final release cannot be changed once released.
 * Once the staged jars have been published they need to be [promoted](http://central.sonatype.org/pages/releasing-the-deployment.html#close-and-drop-or-release-your-staging-repository) on Sonatype. On the "staging repositories" tab, look for "com.barrybecker4". Close it in order to do validation, then release it to the wild if everything is OK.
@@ -61,7 +61,7 @@ All the bb4 projects, that are not library projects, now can use the Gradle `dep
 * Jenkins tips. It is possible to setup jenkins as a build server. This can automatically build and deploy modules whenever git checkins are made. I did this, but had a few minor issues.
    - On windows, it uses C:\Windows\System32\config\systemprofile for user.home instead of ~. I could not find a way to change it. This means that the .gradle/gradle.properties with the private key needs to go here in order to publish through jenkins.
 * All the bb4 projects can be organized into a dependency hierarchy that looks something like this:
-```
+```    (bb4-gradle)
    bb4-math      __bb4-common____
            \   /                 \
            bb4-ui             bb4-sound     bb4-A-star
