@@ -69,10 +69,10 @@ All the bb4 projects, that are not library projects, now can use the Gradle `dep
            \   /                 \
            bb4-ui             bb4-sound     bb4-A-star
              /  \                /\                 \
-            |    \______________/__\_________________\_______
+            /    \______________/__\_________________\_______
         bb4-optimization       /    /    \            \      \
-          /          \       /     /      \            \    bb4-adventure
-    bb4-imageproc     \     /     /        \            \    
+          /          \        /    /      \            \    bb4-adventure
+    bb4-imageproc     \      /    /        \            \    
       |         bb4-experiments  /          \            \    bb4-expression
       |                         /            \            \     /
       |                   bb4-puzzles    bb4-games     bb4-simulations               
