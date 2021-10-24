@@ -25,8 +25,9 @@ You can also clone using the Windows GitHub app, if you have it, or clicking the
 * Each module is versioned. During development, SNAPSHOT versions are used. 
 * When ready to release, remove the -SNAPSHOT suffix from the version (in gradle file) and push the artifacts to the [Sonatype](https://oss.sonatype.org/#welcome) maven repository for general consumption (if you have the authorization to do so - see below). Start with the most upstream module in dependency order (bb4-gradle).<br>
 `./gradlew build publishArtifacts --info`<br>
-Unlike a SNAPSHOT release, a final release cannot be changed once released. It takes a few minutes after closing before you can release, and it takes a few minutes after releasing until you can use it as a dependency in a build.
+Unlike a SNAPSHOT release, a final release cannot be changed once released. 
 * Once the staged jars have been published they need to be [promoted](http://central.sonatype.org/pages/releasing-the-deployment.html#close-and-drop-or-release-your-staging-repository) on Sonatype. Click the "staging repositories" item on the left, look for your newly published stg artifact (e.g. `bb4-gradle`), or see them all by searching for `com.barrybecker4`. Close it in order to do validation, then release it to the wild if everything is OK.
+It takes a few minutes after closing before you can release, and it takes even more minutes after releasing until it appears at https://repo1.maven.org/maven2/com/barrybecker4/ and you can use it as a dependency in a build.
 * Prior to release, while SNAPSHOTs are being used, the flow will go something like this: When you need to update one of the framework modules (e.g. common, ui, etc) use <br>
  `./gradlew build publishArtifacts --info`<br>
 to build and publish the SNAPSHOT version. Then to build the downstream dependent module(s) use<br>
