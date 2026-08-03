@@ -11,8 +11,7 @@ If you have not already done so, install the following:
   JDK 21 installed locally makes IDE setup simpler. After installing, set `JAVA_HOME`.
 - **[Git](http://git-scm.com/)** — accept the installer defaults. Consider creating your own
   GitHub account if you plan to contribute.
-- **[IntelliJ IDEA](https://www.jetbrains.com/idea/download/)** — the free Community edition is
-  fine. Eclipse also works, but IntelliJ has the best Gradle/Scala integration.
+- **An IDE** like [IntelliJ IDEA](https://www.jetbrains.com/idea/download/) or [Cursor](https://cursor.com/) 
 
 You do **not** need to install Gradle — every repo includes the Gradle wrapper
 (currently **Gradle 8.14.x**), which downloads the correct version automatically.
