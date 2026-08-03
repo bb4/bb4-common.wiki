@@ -41,7 +41,7 @@ Groovy scripts). You apply plugin IDs directly in `build.gradle`:
 | Plugin ID | Purpose |
 |---|---|
 | `com.barrybecker4.bb4.base` | Java 21 toolchain, shared repositories, Central Portal credential wiring |
-| `com.barrybecker4.bb4.scala-library` | `java-library` + Scala (3.8.2 by default), bb4 source layout, test deps (JUnit 5, ScalaTest) |
+| `com.barrybecker4.bb4.scala-library` | `java-library` + Scala (3.x by default), bb4 source layout, test deps (JUnit 5, ScalaTest) |
 | `com.barrybecker4.bb4.publish` | `maven-publish` + signing, Central Portal publishing, sources/javadoc/scaladoc jars, optional `jarMap` multi-artifact mode |
 | `com.barrybecker4.bb4.application` | `application` plugin, `run` task, website deploy tasks |
 
