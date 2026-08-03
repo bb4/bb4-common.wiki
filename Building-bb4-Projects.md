@@ -114,7 +114,7 @@ Portal **User Token**, not old OSSRH credentials.
    Expect `HTTP:200`.
 6. Refresh [central.sonatype.com/publishing](https://central.sonatype.com/publishing). Once the
    deployment shows status **VALIDATED**, click **Publish**.
-7. Wait roughly 5–20 minutes, then confirm the artifact is live by searching
+7. Wait roughly 2–10 minutes, then confirm the artifact is live by searching
    [search.maven.org](https://search.maven.org) for `com.barrybecker4:<artifact>:<version>`.
    Unlike a SNAPSHOT, a published release cannot be changed or removed.
 8. Bump the version back up with `-SNAPSHOT` (e.g. `2.1-SNAPSHOT`) so development can continue,
