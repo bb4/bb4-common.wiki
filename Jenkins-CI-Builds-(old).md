@@ -1,4 +1,6 @@
-Each bb4 respository has a Jenkins file at the root.
+-- this has been replaced by github actions --
+
+Each bb4 repository has a Jenkins file at the root.
 The Jenkins file defines the steps of the CI build for each project.
 The pipeline is similar in each case and the general template is defined once in [var/commonJenkinsPipeline.groovy](https://github.com/bb4/bb4-common/blob/master/vars/commonJenkinsPipeline.groovy).
 
