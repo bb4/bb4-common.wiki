@@ -1,5 +1,3 @@
-# Building bb4 Projects
-
 These are detailed instructions on how to build and release bb4 projects.
 If you want to create a new bb4 project, see [bb4-project-template](https://github.com/bb4/bb4-project-template).
 
