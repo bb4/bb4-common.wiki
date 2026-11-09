@@ -113,15 +113,20 @@ then work down to libraries that depend on it.
    
    Unlike a SNAPSHOT, a published release **cannot** be changed or removed.
 
-8. **Bump version for next development cycle** — add `-SNAPSHOT` back with a higher version:
-   ```groovy
-   version = '2.2-SNAPSHOT'
-   ```
-   Commit and push:
+8. **Commit release and bump version** — commit the release version, tag it, then bump to the next development version:
    ```
    git add build.gradle
    git commit -m "Release 2.1.0"
    git tag v2.1.0
+   ```
+   
+   Now bump the version for the next development cycle. Edit `build.gradle`:
+   ```groovy
+   version = '2.2-SNAPSHOT'
+   ```
+   
+   Commit and push both commits with tags:
+   ```
    git commit -am "Bump version to 2.2-SNAPSHOT"
    git push origin master --tags
    ```

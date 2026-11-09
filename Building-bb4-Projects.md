@@ -85,16 +85,18 @@ If you're developing on multiple bb4 libraries simultaneously and need to test c
    ```
    This installs the current `-SNAPSHOT` version into your local Maven repository (`~/.m2/repository`).
 
-2. In the downstream library (e.g. `bb4-ui`), Gradle will automatically find and use the local snapshot because the `bb4.base` plugin already configures `mavenLocal()` as a repository.
-
-3. After you're done testing, remember to publish the upstream library's snapshot to Central:
+2. In the downstream library (e.g. `bb4-ui`), temporarily add `mavenLocal()` to make Gradle check your local Maven repository first. Add this to your `build.gradle`:
+   ```groovy
+   repositories {
+       mavenLocal()
+   }
    ```
-   ./gradlew publish
-   ```
-   Then in the downstream repo, run:
+   Then run:
    ```
    ./gradlew clean build --refresh-dependencies
    ```
+
+3. When you're done testing locally, remove the `mavenLocal()` line from `build.gradle`, commit and push your upstream changes to trigger CI snapshot publishing, then pull the published snapshot normally in downstream repos
 
 ## Deploying to a Website
 
