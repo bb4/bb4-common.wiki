@@ -165,9 +165,6 @@ All modules are open-source on GitHub (<https://github.com/bb4>).
 Pure library projects: `bb4-common`, `bb4-math`, `bb4-expression`, `bb4-ui`, `bb4-sound`,
 `bb4-A-star`, `bb4-optimization`, `bb4-imageproc`, `bb4-Q-learning`, `bb4-shortest-paths`.
 
-`bb4-games` is currently the only repo still being ported from Java to Scala; it uses both
-`scala-source/` and `test/` (legacy Java tests) during the transition.
-
 ## IntelliJ troubleshooting
 
 - After changing Gradle config, `./gradlew cleanIdea idea` refreshes IntelliJ's project files
