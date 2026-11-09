@@ -209,12 +209,6 @@ The `.github/workflows/ci.yml` workflow in each bb4 repo automatically:
 Release builds (non-SNAPSHOT versions) must still be published manually following the steps above,
 as they require the manual promotion step and Portal UI approval.
 
-## Additional notes
-
-- **Jenkins tips** (if using Jenkins CI): Jenkins often runs as
-  `C:\Windows\System32\config\systemprofile` on Windows, so `.gradle/gradle.properties` containing
-  publish credentials needs to live under that profile, not your own user's home directory.
-
 ## Contact
 
 Contact barrybecker4<at>gmail.com with questions or comments.
