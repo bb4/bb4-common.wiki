@@ -3,8 +3,6 @@
 - [Home](Home)
 - [Building bb4 Projects](Building-bb4-Projects)
 - [Publishing bb4 Projects](Publishing-bb4-Projects)
-- [bb4-common](bb4-common)
-- [Jenkins CI (old)](Jenkins-CI-Builds-(old))
 
 ## External Links
 
