@@ -69,7 +69,7 @@ dependencies {
 - Java: `source/`, tests in `test/` (for Java-only or mixed projects)
 
 Most bb4 projects have been fully ported to Scala and use only `scala-source/` and `scala-test/`.
-Projects like `bb4-games` that are mid-migration have both directory pairs present.
+If a project is mid-migration it may have both directory pairs present.
 
 Full plugin details, options, and the dependency-version policy live in the
 [bb4-gradle README](https://github.com/bb4/bb4-gradle#readme) — that's the source of truth for
