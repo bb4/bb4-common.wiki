@@ -2,7 +2,7 @@
 
 ## About bb4-common
 
-This Java/Scala library provides common source for all bb4 projects. 
+This Scala library provides common source for all bb4 projects. 
 
 The main features provided are:
 - Internationalization
