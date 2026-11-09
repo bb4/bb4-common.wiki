@@ -1,0 +1,215 @@
+These are detailed instructions on how to release and publish bb4 projects to Maven Central.
+
+For building and testing locally, see [Building bb4 Projects](Building-bb4-Projects).
+
+## Overview
+
+Since mid-2025, **Sonatype OSSRH is retired**. All publishing goes through the
+**Central Publisher Portal** ([central.sonatype.com](https://central.sonatype.com)), using a
+Portal **User Token**, not old OSSRH credentials.
+
+The `com.barrybecker4.bb4.publish` Gradle plugin (from [bb4-gradle](https://github.com/bb4/bb4-gradle))
+handles Maven Central publishing, including:
+- Generating sources, javadoc, and scaladoc JARs
+- Signing artifacts for release builds
+- Publishing to the Central Portal's staging API
+
+## One-time setup
+
+If you have publishing authorization, you'll need credentials configured locally.
+
+### 1. Generate a Portal User Token
+
+1. Sign in at [central.sonatype.com](https://central.sonatype.com)
+2. Go to **Profile → User Token**
+3. Generate a Portal User Token (this is different from old OSSRH credentials)
+
+### 2. Configure Gradle properties
+
+Add your token to `~/.gradle/gradle.properties` (never commit this file to a repository):
+
+```properties
+ossrhToken=<token username>
+ossrhTokenPassword=<token password>
+```
+
+Alternatively, you can set environment variables `OSSRH_USERNAME` and `OSSRH_PASSWORD`.
+
+### 3. GPG signing setup
+
+GPG signing configuration is unchanged from before. If you released previously, your existing key
+setup should still work. Your `~/.gradle/gradle.properties` should also include:
+
+```properties
+signing.keyId=<last 8 chars of your GPG key>
+signing.password=<your GPG key password>
+signing.secretKeyRingFile=<path to your secring.gpg>
+```
+
+For new GPG key setup, see standard Gradle signing documentation.
+
+## Release workflow
+
+Releases must be done **bottom-up** through the [dependency hierarchy](Building-bb4-Projects#dependency-hierarchy).
+Start with the most upstream repo (typically `bb4-gradle` itself if you're updating plugins),
+then work down to libraries that depend on it.
+
+### Steps to release a single repo
+
+1. **Update version** — drop the `-SNAPSHOT` suffix from `version` in `build.gradle`:
+   ```groovy
+   version = '2.1.0'  // was '2.1-SNAPSHOT'
+   ```
+
+2. **Update dependencies** (for downstream repos) — bump the plugin versions and any
+   `implementation 'com.barrybecker4:bb4-xxx:...'` dependencies to already-released versions
+   of upstream libraries:
+   ```groovy
+   plugins {
+       id 'com.barrybecker4.bb4.scala-library' version '2.1.0'
+       id 'com.barrybecker4.bb4.publish' version '2.1.0'
+   }
+   
+   dependencies {
+       implementation 'com.barrybecker4:bb4-common:2.1.0'
+   }
+   ```
+
+3. **Build locally** — verify everything compiles and tests pass:
+   ```
+   ./gradlew clean build
+   ```
+
+4. **Publish to staging** — upload artifacts to the Central Portal's staging API:
+   ```
+   ./gradlew publish
+   ```
+   
+   **Important**: This only uploads the artifacts. The deployment will **not** appear in the Portal
+   yet — you must complete the next step.
+
+5. **Promote staging to Portal** — from the **same machine/IP** you just published from, run:
+   ```bash
+   TOKEN_USER=$(grep -E '^ossrhToken=' "$HOME/.gradle/gradle.properties" | cut -d= -f2-)
+   TOKEN_PASS=$(grep -E '^ossrhTokenPassword=' "$HOME/.gradle/gradle.properties" | cut -d= -f2-)
+   AUTH=$(printf '%s:%s' "$TOKEN_USER" "$TOKEN_PASS" | base64 | tr -d '\n')
+   curl -sS -w "\nHTTP:%{http_code}\n" -X POST \
+     "https://ossrh-staging-api.central.sonatype.com/manual/upload/defaultRepository/com.barrybecker4?publishing_type=user_managed" \
+     -H "Authorization: Bearer ${AUTH}" \
+     -H "accept: */*" \
+     -d ''
+   ```
+   
+   Expect `HTTP:200`. This makes the deployment visible in the Portal UI.
+
+6. **Publish in Portal UI**:
+   - Go to [central.sonatype.com/publishing](https://central.sonatype.com/publishing)
+   - Refresh until your deployment shows status **VALIDATED**
+   - If status is **FAILED**, see [Troubleshooting](#troubleshooting) below
+   - Click **Publish**
+
+7. **Verify release is live** — wait roughly 2–10 minutes, then confirm the artifact appears at
+   [search.maven.org](https://search.maven.org). Search for `com.barrybecker4:<artifact>:<version>`.
+   
+   Unlike a SNAPSHOT, a published release **cannot** be changed or removed.
+
+8. **Bump version for next development cycle** — add `-SNAPSHOT` back with a higher version:
+   ```groovy
+   version = '2.2-SNAPSHOT'
+   ```
+   Commit and push:
+   ```
+   git add build.gradle
+   git commit -m "Release 2.1.0"
+   git tag v2.1.0
+   git commit -am "Bump version to 2.2-SNAPSHOT"
+   git push origin master --tags
+   ```
+
+## Working with SNAPSHOTs
+
+**Before** cutting a release, you'll typically work with `-SNAPSHOT` versions for day-to-day
+development.
+
+### Publishing a SNAPSHOT
+
+The same `./gradlew publish` command works for SNAPSHOTs, and they go to Central's snapshot
+repository. **No manual promotion step is needed** for SNAPSHOTs.
+
+CI automatically publishes SNAPSHOTs on every push to `master` (see `.github/workflows/ci.yml`).
+
+### Consuming a fresh SNAPSHOT
+
+To pick up a freshly published SNAPSHOT in a downstream repo:
+
+```
+./gradlew clean build --refresh-dependencies
+```
+
+Add `idea` if you want IntelliJ project files regenerated:
+
+```
+./gradlew clean build idea --refresh-dependencies
+```
+
+Or click "refresh" in IntelliJ's Gradle panel.
+
+## Troubleshooting
+
+### 401 Unauthorized
+
+You're using an old pre-2025 OSSRH token. Regenerate a Portal User Token at
+[central.sonatype.com](https://central.sonatype.com).
+
+### 403 Forbidden (snapshot publishing only)
+
+"Enable SNAPSHOTs" isn't turned on for the `com.barrybecker4` namespace.
+
+1. Go to [central.sonatype.com/publishing/namespaces](https://central.sonatype.com/publishing/namespaces)
+2. Find `com.barrybecker4`
+3. Enable SNAPSHOTs
+
+### 405 Method Not Allowed
+
+Something in `~/.gradle/gradle.properties` still points at the retired `oss.sonatype.org` or
+`s01.oss.sonatype.org` hosts. Remove those entries — bb4-gradle automatically uses the correct
+Central Portal URLs.
+
+### Deployment not appearing in Portal ("No Components Found")
+
+You skipped step 5 (the promote curl command). The staging API doesn't know when a deployment is
+"done" until you call the promote endpoint. Re-run the curl command from step 5.
+
+### Deployment status shows FAILED
+
+1. Read the error details in the Portal UI at [central.sonatype.com/publishing](https://central.sonatype.com/publishing)
+2. Common issues:
+   - Missing or invalid POM metadata (URL, license, SCM, developers)
+   - Unsigned artifacts on a release build
+   - Checksum mismatches
+3. **Drop** the failed deployment in the Portal UI
+4. Fix the issue locally
+5. Re-run `./gradlew clean build publish` and the promote curl
+
+For detailed troubleshooting, see:
+[bb4-gradle/docs/publishing-sonatype.md](https://github.com/bb4/bb4-gradle/blob/main/docs/publishing-sonatype.md)
+
+## CI-based publishing
+
+The `.github/workflows/ci.yml` workflow in each bb4 repo automatically:
+- Builds and tests on every push and PR
+- Publishes SNAPSHOTs to Central on pushes to `master`
+- Notifies downstream repos to rebuild when a SNAPSHOT is published
+
+Release builds (non-SNAPSHOT versions) must still be published manually following the steps above,
+as they require the manual promotion step and Portal UI approval.
+
+## Additional notes
+
+- **Jenkins tips** (if using Jenkins CI): Jenkins often runs as
+  `C:\Windows\System32\config\systemprofile` on Windows, so `.gradle/gradle.properties` containing
+  publish credentials needs to live under that profile, not your own user's home directory.
+
+## Contact
+
+Contact barrybecker4<at>gmail.com with questions or comments.
