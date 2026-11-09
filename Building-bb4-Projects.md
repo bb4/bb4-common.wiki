@@ -77,7 +77,29 @@ build tooling; this page focuses on the workflow.
 
 ## Using a local snapshot of one bb4 library from another
 
-If you're developing on multiple bb4 libraries simultaneously and need to test changes in one library from another:
+If you're developing on multiple bb4 libraries simultaneously and need to test changes in one library from another, there are two approaches:
+
+### Recommended: Publish snapshot to Central (simplest)
+
+1. In the upstream library (e.g. `bb4-common`), while on a `-SNAPSHOT` version, run:
+   ```
+   ./gradlew publish
+   ```
+   This uploads to the Central snapshots repo (`https://central.sonatype.com/repository/maven-snapshots/`), which the `bb4.base` plugin already configures for every consumer — so the downstream repo needs **no build-file change**.
+
+2. In the downstream library (e.g. `bb4-ui`), run:
+   ```
+   ./gradlew build --refresh-dependencies
+   ```
+   The `--refresh-dependencies` flag is needed because Gradle caches changing modules for 24 hours by default; without it, the downstream repo may keep using an older snapshot.
+
+**Requirements**: Publishing credentials configured in `~/.gradle/gradle.properties` (see [Publishing bb4 Projects](Publishing-bb4-Projects#one-time-setup) for setup). The snapshot becomes visible to everyone and to downstream CI, so only publish when the upstream change builds and is in reasonable shape.
+
+**Note**: Pushing the upstream library to `master` also publishes the snapshot automatically via CI (see `.github/workflows/ci.yml`).
+
+### Fully local alternative: publishToMavenLocal
+
+Use this for experimental/broken changes you don't want others to pick up, when you're offline, or don't have publishing credentials:
 
 1. In the upstream library (e.g. `bb4-common`), run:
    ```
@@ -96,7 +118,7 @@ If you're developing on multiple bb4 libraries simultaneously and need to test c
    ./gradlew clean build --refresh-dependencies
    ```
 
-3. When you're done testing locally, remove the `mavenLocal()` line from `build.gradle`, commit and push your upstream changes to trigger CI snapshot publishing, then pull the published snapshot normally in downstream repos
+3. When you're done testing, remove the `mavenLocal()` line from `build.gradle`
 
 ## Deploying to a Website
 
