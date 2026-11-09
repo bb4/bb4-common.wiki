@@ -19,7 +19,6 @@ The artifacts have been deployed to Maven Central, so you do not need to build f
 
 - **[Building bb4 Projects](Building-bb4-Projects)** — How to clone, build, test, and work with bb4 projects locally
 - **[Publishing bb4 Projects](Publishing-bb4-Projects)** — How to release and publish bb4 artifacts to Maven Central
-- [bb4-common project overview](bb4-common)
 
 ## Quick Start
 
