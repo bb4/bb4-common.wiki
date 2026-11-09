@@ -1,7 +1,5 @@
 # bb4-common Wiki
 
-Welcome to the bb4-common wiki!
-
 ## About bb4-common
 
 This Java/Scala library provides common source for all bb4 projects. 
