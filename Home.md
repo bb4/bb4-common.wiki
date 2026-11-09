@@ -42,4 +42,4 @@ cd bb4-common
 
 ## Contact
 
-Contact barrybecker4<at>gmail.com with questions or comments.
+Contact barrybecker4@gmail.com with questions or comments.
