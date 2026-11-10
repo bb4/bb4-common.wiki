@@ -97,10 +97,11 @@ then work down to libraries that depend on it.
      "https://ossrh-staging-api.central.sonatype.com/manual/upload/defaultRepository/com.barrybecker4?publishing_type=user_managed" \
      -H "Authorization: Bearer ${AUTH}" \
      -H "accept: */*" \
-     -d ''
+     -d '' -4
    ```
    
    Expect `HTTP:200`. This makes the deployment visible in the Portal UI.
+   Note: the -4 param at the end is to make it use ipv4 instead of ipv6 because gradle used ipv4 when publishing.
 
 6. **Publish in Portal UI**:
    - Go to [central.sonatype.com/publishing](https://central.sonatype.com/publishing)
