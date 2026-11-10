@@ -100,7 +100,7 @@ then work down to libraries that depend on it.
      -d '' -4
    ```
    
-   Expect `HTTP:200`. This makes the deployment visible in the Portal UI.
+   Expect `HTTP:200`. This makes the deployment visible in the Portal UI.<br>
    Note: the -4 param at the end is to make it use ipv4 instead of ipv6 because gradle used ipv4 when publishing.
 
 6. **Publish in Portal UI**:
