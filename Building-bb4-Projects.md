@@ -120,23 +120,46 @@ Use this for experimental/broken changes you don't want others to pick up, when 
 
 3. When you're done testing, remove the `mavenLocal()` line from `build.gradle`
 
-## Deploying to a Website
+## Distributing applications
 
-From 2000–2016, projects were deployed to [barrybecker4.org](https://barrybecker4.org) using
-applets and Java Web Start. Both are long gone from modern browsers/JDKs, so deployment is now
-static: HTML + a zip per project, built with the Gradle `deploy` task from the
-`com.barrybecker4.bb4.application` plugin. Users download the zip, unzip it, and run a command —
-more friction than a single click, but it works with no browser plugins.
+Desktop apps are shipped as native installers built with JDK `jpackage`.
+[bb4-games](https://github.com/bb4/bb4-games), [bb4-simulations](https://github.com/bb4/bb4-simulations),
+and [bb4-puzzles](https://github.com/bb4/bb4-puzzles) each include a `gradle/jpackage.gradle` script
+and a **Build Installers** GitHub Actions workflow. This is separate from the
+`com.barrybecker4.bb4.application` plugin, which provides the website `deploy` tasks described below.
 
-- Non-library bb4 projects can run `./gradlew deploy` to produce a `dist/bb4-<project>` directory.
-- Use [FileZilla](https://filezilla-project.org/) (or similar) to FTP the output to your website
-  docroot.
-- Because [InfinityFree](https://infinityfree.net/) hosting caps file size at 10MB, larger zips
-  go into a [GitHub Release](https://docs.github.com/en/repositories/releasing-projects-on-github/managing-releases-in-a-repository)
-  instead, linked from the generated `index.html`.
+### Native installers
 
-If deploying to barrybecker4.org, follow the readme in the
-[bb4-website](https://github.com/bb4/bb4-website) project.
+On a machine with JDK 25, from the app repo:
+
+```
+./gradlew jpackageAllApps
+```
+
+Or build one app, for example `./gradlew jpackageChess`. Apps with `deploy: false` in `appMap`
+are skipped. Each task writes a single installer under `build/jpackage/<appId>/`, named
+`bb4-<appId>-<version>.dmg` on macOS, `.msi` on Windows, or `.deb` on Linux. Icons must already
+exist in `packaging/icons/<appId>/`. `jpackage --app-version` cannot use `-SNAPSHOT`; the scripts
+strip that suffix (and fall back to `0.0.1` if what remains is not `x[.y[.z]]`).
+
+To publish installers, create a GitHub Release. The `Build Installers` workflow
+(`.github/workflows/release.yml`) runs `./gradlew jpackageAllApps` on Ubuntu, macOS, and Windows
+and uploads the installers to that release. Users download from the repo's **latest release**
+page (macOS `.dmg`, Windows `.msi`, Linux `.deb`, one installer per app).
+
+### Website pages
+
+The `com.barrybecker4.bb4.application` plugin provides a `deploy` task that builds the project's
+static HTML pages:
+
+- Non-library projects can run `./gradlew deploy` to produce a `dist/<project-name>` directory
+  (for example `dist/bb4-games`). It depends on `build`, `deployHtml`, `deploySchemas`, and `deployZip`.
+- In bb4-games the HTML lives under `scala-source/html`, so `deployHtml` is disabled and `deploy`
+  also runs `deployScalaHtml`.
+- To update [barrybecker4.org](https://barrybecker4.org), copy the `dist` output into
+  [bb4-website](https://github.com/bb4/bb4-website) under `source/html/barrybecker4/bb4-projects`
+  and commit. The site is published with GitHub Pages; see the
+  [bb4-website README](https://github.com/bb4/bb4-website#readme).
 
 ## Dependency hierarchy
 
