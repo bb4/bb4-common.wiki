@@ -123,12 +123,12 @@ then work down to libraries that depend on it.
    
    Now bump the version for the next development cycle. Edit `build.gradle`:
    ```groovy
-   version = '2.2-SNAPSHOT'
+   version = '2.2.0-SNAPSHOT'
    ```
    
    Commit and push both commits with tags:
    ```
-   git commit -am "Bump version to 2.2-SNAPSHOT"
+   git commit -am "Bump version to 2.2.0-SNAPSHOT"
    git push origin master --tags
    ```
 
