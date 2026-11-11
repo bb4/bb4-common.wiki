@@ -37,8 +37,7 @@ Alternatively, you can set environment variables `OSSRH_USERNAME` and `OSSRH_PAS
 
 ### 3. GPG signing setup
 
-GPG signing configuration is unchanged from before. If you released previously, your existing key
-setup should still work. Your `~/.gradle/gradle.properties` should also include:
+Release builds sign every published file (`.asc` sidecars). Your `~/.gradle/gradle.properties` should include:
 
 ```properties
 signing.keyId=<last 8 chars of your GPG key>
@@ -46,7 +45,58 @@ signing.password=<your GPG key password>
 signing.secretKeyRingFile=<path to your secring.gpg>
 ```
 
-For new GPG key setup, see standard Gradle signing documentation.
+If you already released to Maven Central with the **same** signing key, this Gradle config is enough
+for every bb4 repo — you do **not** repeat key setup per project.
+
+#### Publish your public key to a keyserver (once per signing key)
+
+Maven Central has always validated signatures by looking up your **public** key on a keyserver.
+Sonatype does not get the public key from your machine; it queries servers such as
+`keyserver.ubuntu.com`, `keys.openpgp.org`, and `pgp.mit.edu`
+([GPG requirements](https://central.sonatype.org/publish/requirements/gpg/)).
+
+Do this **once** when you generate or rotate a signing key, **before** the first release that uses it:
+
+```bash
+# Replace with your full 40-character fingerprint (gpg --list-keys --keyid-format long)
+FPR=0123456789ABCDEF0123456789ABCDEF01234567
+
+gpg --keyserver hkps://keys.openpgp.org --send-keys "${FPR}"
+gpg --keyserver hkps://keyserver.ubuntu.com --send-keys "${FPR}"
+gpg --keyserver hkps://pgp.mit.edu --send-keys "${FPR}"
+```
+
+For [keys.openpgp.org](https://keys.openpgp.org/), confirm the verification email (or use
+[Manage keys](https://keys.openpgp.org/manage)) so your user ID is visible.
+
+After upload, allow roughly **15–60 minutes** (sometimes longer) for Sonatype’s key cache to update
+before promoting a release.
+
+If you skip this step for a **new** key, Portal validation fails with errors like:
+
+`Invalid signature` / `Could not find a public key by the key fingerprint` on `.asc` files.
+
+**Older keys:** if you set up Maven Central years ago, you probably uploaded the public key once then
+and never thought about it again — that is why earlier bb4 releases did not mention this step.
+
+For generating a new key pair, see
+[Gradle signing](https://docs.gradle.org/current/userguide/signing_plugin.html) and the Sonatype
+[GPG guide](https://central.sonatype.org/publish/requirements/gpg/).
+
+#### Keyserver upload timeouts
+
+`gpg: keyserver send failed: Operation timed out` on `keyserver.ubuntu.com` is usually network or
+firewall related, not a bad key. Try:
+
+1. Send to `keys.openpgp.org` and `pgp.mit.edu` first (Sonatype accepts both).
+2. Retry Ubuntu later or from another network (VPN, hotspot).
+3. Increase the timeout in `~/.gnupg/gpg.conf`:
+   ```
+   keyserver-timeout 120
+   ```
+
+You do not need success on all three servers; Central only needs your fingerprint on **at least one**
+supported keyserver it can reach.
 
 ## Release workflow
 
@@ -192,6 +242,7 @@ You skipped step 5 (the promote curl command). The staging API doesn't know when
 2. Common issues:
    - Missing or invalid POM metadata (URL, license, SCM, developers)
    - Unsigned artifacts on a release build
+   - Invalid GPG signatures — public key not on a keyserver (see [GPG signing setup](#3-gpg-signing-setup))
    - Checksum mismatches
 3. **Drop** the failed deployment in the Portal UI
 4. Fix the issue locally
