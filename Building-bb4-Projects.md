@@ -171,6 +171,10 @@ graph TD
         gradle["bb4-gradle<br/><small>provides convention plugins</small>"]
     end
     
+    subgraph external["External Dependencies"]
+        sgf["bb4-sgf<br/><small>published artifact</small>"]
+    end
+    
     subgraph core["Core Libraries"]
         common["bb4-common"]
         math["bb4-math"]
@@ -202,6 +206,8 @@ graph TD
         direction LR
         L1["Core Library"] ~~~ L2["Mid-tier Library"]
         L2 ~~~ L3["Application"]
+        L3 ~~~ L6["Build Infrastructure"]
+        L6 ~~~ L7["External"]
         L4["dependency"] --> L5["dependent"]
     end
     
@@ -233,7 +239,7 @@ graph TD
     astar --> games
     optimization --> games
     sound --> games
-    games --> sgf["bb4-sgf<br/><small>external</small>"]
+    sgf --> games
     
     astar --> puzzles
     optimization --> puzzles
@@ -254,11 +260,13 @@ graph TD
     class sound,ui,optimization,shortestpaths,imageproc midLib
     class games,puzzles,simulations,adventure,aikido,experimentation,traffic,colormixer app
     class gradle plugin
+    class sgf external
     class L1 coreLib
     class L2 midLib
     class L3 app
     class L4,L5 legendNode
-    class sgf external
+    class L6 plugin
+    class L7 external
 ```
 
 **Legend:**
@@ -266,6 +274,7 @@ graph TD
 - 🟦 Mid-tier libraries (depend on core)
 - 🟧 Applications (end-user deliverables)
 - 🟪 Build infrastructure (bb4-gradle plugins)
+- 🩷 External dependencies (published artifacts)
 - **Solid arrow** (`A --> B`): B depends on A (B uses A)
 - **Dashed arrow**: Build-time dependency (bb4-gradle plugins)
 
