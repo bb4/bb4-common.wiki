@@ -83,6 +83,38 @@ For generating a new key pair, see
 [Gradle signing](https://docs.gradle.org/current/userguide/signing_plugin.html) and the Sonatype
 [GPG guide](https://central.sonatype.org/publish/requirements/gpg/).
 
+#### `No keyserver available` (GnuPG 2.5+ on macOS)
+
+Homebrew **GnuPG 2.5.x** no longer ships a default keyserver. With no `~/.gnupg/dirmngr.conf`, every
+`--recv-keys` / `--send-keys` can fail immediately with:
+
+`gpg: keyserver receive failed: No keyserver available`
+
+Create or edit `~/.gnupg/dirmngr.conf`:
+
+```
+keyserver hkps://keys.openpgp.org
+standard-resolver
+```
+
+Then reload dirmngr:
+
+```bash
+gpgconf --kill dirmngr
+gpgconf --launch dirmngr
+```
+
+Retry your `gpg --keyserver … --recv-keys` or `--send-keys` command.
+
+To import a key without the keyserver protocol (for a local check only):
+
+```bash
+curl -fsSL "https://keys.openpgp.org/vks/v1/by-fingerprint/<FINGERPRINT>" | gpg --import
+```
+
+Maven Central still needs the key published via `--send-keys` (or the keys.openpgp.org upload UI)
+so Sonatype’s validators can see it.
+
 #### Keyserver upload timeouts
 
 `gpg: keyserver send failed: Operation timed out` on `keyserver.ubuntu.com` is usually network or
