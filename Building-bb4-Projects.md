@@ -163,30 +163,133 @@ static HTML pages:
 
 ## Dependency hierarchy
 
-```
-(bb4-gradle)
+All bb4 projects use Gradle convention plugins from [bb4-gradle](https://github.com/bb4/bb4-gradle) for build configuration (shown with dashed edges below). The diagram shows direct `com.barrybecker4` dependencies only; transitive edges are omitted for readability.
 
- bb4-math      __bb4-common____
-         \   /                 \
-          bb4-ui             bb4-sound     bb4-A-star
-          /  \                /\              \
-         /    \______________/__\______________\____________________
-     bb4-optimization       /    /    \         \    \              \
-       /          \        /    /      \         \  bb4-adventure   bb4-aikido-app
- bb4-imageproc     \      /    /        \         \
-   |         bb4-experimentation         \         \    bb4-expression
-   |                         /            \         \     /
-   |                   bb4-puzzles    bb4-games     bb4-simulations
-
- bb4-shortest-paths → depends on bb4-common, bb4-math
- bb4-Q-learning      → standalone, no bb4 library dependencies
- bb4-discrete-optimization → depends on bb4-common, bb4-math, bb4-optimization, bb4-shortest-paths
-                             (also pulls in Google OR-Tools and scala-parallel-collections)
+```mermaid
+graph BT
+    %% Core libraries (no bb4 dependencies)
+    common["bb4-common"]
+    math["bb4-math"]
+    expression["bb4-expression"]
+    astar["bb4-A-star"]
+    qlearning["bb4-Q-learning"]
+    
+    %% Mid-tier libraries
+    sound["bb4-sound"] --> common
+    ui["bb4-ui"] --> common
+    ui --> math
+    
+    optimization["bb4-optimization"] --> common
+    optimization --> math
+    optimization --> ui
+    
+    shortestpaths["bb4-shortest-paths"] --> common
+    shortestpaths --> math
+    
+    %% Application libraries
+    imageproc["bb4-imageproc"] --> common
+    imageproc --> optimization
+    imageproc --> ui
+    
+    experimentation["bb4-experimentation"] --> common
+    experimentation --> math
+    experimentation --> sound
+    experimentation --> ui
+    
+    %% Applications
+    games["bb4-games"] --> common
+    games --> math
+    games --> sound
+    games --> ui
+    games --> optimization
+    games --> astar
+    games --> sgf["bb4-sgf"]
+    
+    puzzles["bb4-puzzles"] --> common
+    puzzles --> math
+    puzzles --> sound
+    puzzles --> ui
+    puzzles --> optimization
+    puzzles --> astar
+    
+    simulations["bb4-simulations"] --> common
+    simulations --> math
+    simulations --> expression
+    simulations --> sound
+    simulations --> ui
+    simulations --> optimization
+    
+    adventure["bb4-adventure"] --> common
+    adventure --> sound
+    adventure --> ui
+    
+    aikido["bb4-aikido-app"] --> common
+    
+    traffic["bb4-traffic-simulation"] --> common
+    traffic --> math
+    
+    colormixer["bb4-color-mixer"] --> common
+    colormixer --> ui
+    
+    %% bb4-gradle plugin usage (dashed)
+    gradle["bb4-gradle"]
+    gradle -.-> common
+    gradle -.-> math
+    gradle -.-> expression
+    gradle -.-> sound
+    gradle -.-> ui
+    gradle -.-> astar
+    gradle -.-> optimization
+    gradle -.-> imageproc
+    gradle -.-> shortestpaths
+    gradle -.-> qlearning
+    gradle -.-> games
+    gradle -.-> puzzles
+    gradle -.-> simulations
+    gradle -.-> adventure
+    gradle -.-> aikido
+    gradle -.-> experimentation
+    gradle -.-> traffic
+    gradle -.-> colormixer
+    
+    classDef coreLib fill:#e1f5e1,stroke:#4caf50,stroke-width:2px
+    classDef midLib fill:#e3f2fd,stroke:#2196f3,stroke-width:2px
+    classDef app fill:#fff3e0,stroke:#ff9800,stroke-width:2px
+    classDef plugin fill:#f3e5f5,stroke:#9c27b0,stroke-width:2px,stroke-dasharray: 5 5
+    
+    class common,math,expression,astar,qlearning coreLib
+    class sound,ui,optimization,shortestpaths,imageproc midLib
+    class games,puzzles,simulations,adventure,aikido,experimentation,traffic,colormixer app
+    class gradle,sgf plugin
 ```
+
+### Dependency table
+
+| Repository | Version | Direct bb4 Dependencies |
+|------------|---------|------------------------|
+| **Core libraries** | | |
+| bb4-common | 3.0-SNAPSHOT | (none) |
+| bb4-math | 3.0-SNAPSHOT | (none) |
+| bb4-expression | 3.0-SNAPSHOT | (none) |
+| bb4-A-star | 3.0-SNAPSHOT | (none) |
+| bb4-Q-learning | 3.0-SNAPSHOT | (none) |
+| **Mid-tier libraries** | | |
+| bb4-sound | 3.0-SNAPSHOT | bb4-common |
+| bb4-ui | 3.0-SNAPSHOT | bb4-common, bb4-math |
+| bb4-optimization | 3.0-SNAPSHOT | bb4-common, bb4-math, bb4-ui |
+| bb4-shortest-paths | 3.0-SNAPSHOT | bb4-common, bb4-math |
+| bb4-imageproc | 3.0-SNAPSHOT | bb4-common, bb4-optimization, bb4-ui |
+| **Applications** | | |
+| bb4-games | 2.1-SNAPSHOT | bb4-A-star, bb4-common, bb4-math, bb4-optimization, bb4-sgf (1.1.3), bb4-sound, bb4-ui |
+| bb4-puzzles | 2.1 | bb4-A-star, bb4-common, bb4-math, bb4-optimization, bb4-sound, bb4-ui |
+| bb4-simulations | 2.1-SNAPSHOT | bb4-common, bb4-expression, bb4-math, bb4-optimization, bb4-sound, bb4-ui |
+| bb4-adventure | 2.1-SNAPSHOT | bb4-common, bb4-sound, bb4-ui |
+| bb4-aikido-app | 3.0-SNAPSHOT | bb4-common |
+| bb4-experimentation | 2.1-SNAPSHOT | bb4-common, bb4-math, bb4-sound, bb4-ui |
+| bb4-traffic-simulation | 2.0-SNAPSHOT | bb4-common, bb4-math |
+| bb4-color-mixer | 2.0-SNAPSHOT | bb4-common, bb4-ui |
 
 All modules are open-source on GitHub (<https://github.com/bb4>).
-Pure library projects: `bb4-common`, `bb4-math`, `bb4-expression`, `bb4-ui`, `bb4-sound`,
-`bb4-A-star`, `bb4-optimization`, `bb4-imageproc`, `bb4-Q-learning`, `bb4-shortest-paths`.
 
 ## IntelliJ troubleshooting
 
