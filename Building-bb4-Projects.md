@@ -163,107 +163,118 @@ static HTML pages:
 
 ## Dependency hierarchy
 
-All bb4 projects use Gradle convention plugins from [bb4-gradle](https://github.com/bb4/bb4-gradle) for build configuration (shown with dashed edges below). The diagram shows direct `com.barrybecker4` dependencies only; transitive edges are omitted for readability.
+All bb4 projects are built with Gradle convention plugins from [bb4-gradle](https://github.com/bb4/bb4-gradle). The diagram shows library dependencies with transitive edges removed for clarity (e.g., if A depends on B and B depends on C, the diagram omits A→C). Arrows point from dependency to dependent: `common --> ui` means "ui uses common."
 
 ```mermaid
-graph BT
-    %% Core libraries (no bb4 dependencies)
-    common["bb4-common"]
-    math["bb4-math"]
-    expression["bb4-expression"]
-    astar["bb4-A-star"]
-    qlearning["bb4-Q-learning"]
+graph TD
+    subgraph plugin["Build Infrastructure"]
+        gradle["bb4-gradle<br/><small>provides convention plugins</small>"]
+    end
     
-    %% Mid-tier libraries
-    sound["bb4-sound"] --> common
-    ui["bb4-ui"] --> common
-    ui --> math
+    subgraph core["Core Libraries"]
+        common["bb4-common"]
+        math["bb4-math"]
+        expression["bb4-expression"]
+        astar["bb4-A-star"]
+        qlearning["bb4-Q-learning"]
+    end
     
-    optimization["bb4-optimization"] --> common
-    optimization --> math
-    optimization --> ui
+    subgraph mid["Mid-tier Libraries"]
+        sound["bb4-sound"]
+        ui["bb4-ui"]
+        optimization["bb4-optimization"]
+        shortestpaths["bb4-shortest-paths"]
+        imageproc["bb4-imageproc"]
+    end
     
-    shortestpaths["bb4-shortest-paths"] --> common
-    shortestpaths --> math
+    subgraph apps["Applications"]
+        games["bb4-games"]
+        puzzles["bb4-puzzles"]
+        simulations["bb4-simulations"]
+        adventure["bb4-adventure"]
+        aikido["bb4-aikido-app"]
+        experimentation["bb4-experimentation"]
+        traffic["bb4-traffic-simulation"]
+        colormixer["bb4-color-mixer"]
+    end
     
-    %% Application libraries
-    imageproc["bb4-imageproc"] --> common
-    imageproc --> optimization
-    imageproc --> ui
+    subgraph legend["Legend"]
+        direction LR
+        L1["Core Library"] ~~~ L2["Mid-tier Library"]
+        L2 ~~~ L3["Application"]
+        L4["dependency"] --> L5["dependent"]
+    end
     
-    experimentation["bb4-experimentation"] --> common
-    experimentation --> math
-    experimentation --> sound
-    experimentation --> ui
+    %% bb4-gradle used by all projects (single dashed edge to represent this)
+    gradle -.->|"all projects use<br/>bb4-gradle plugins"| core
     
-    %% Applications
-    games["bb4-games"] --> common
-    games --> math
-    games --> sound
-    games --> ui
-    games --> optimization
-    games --> astar
-    games --> sgf["bb4-sgf"]
+    %% Core to mid-tier (only direct, non-transitive)
+    common --> sound
+    common --> ui
+    math --> ui
+    common --> shortestpaths
+    math --> shortestpaths
     
-    puzzles["bb4-puzzles"] --> common
-    puzzles --> math
-    puzzles --> sound
-    puzzles --> ui
-    puzzles --> optimization
-    puzzles --> astar
+    %% Mid-tier dependencies (transitive reduction)
+    ui --> optimization
     
-    simulations["bb4-simulations"] --> common
-    simulations --> math
-    simulations --> expression
-    simulations --> sound
-    simulations --> ui
-    simulations --> optimization
+    %% Mid-tier to applications (transitive reduction)
+    optimization --> imageproc
+    sound --> adventure
+    ui --> adventure
+    common --> aikido
+    sound --> experimentation
+    ui --> experimentation
+    common --> traffic
+    math --> traffic
+    ui --> colormixer
     
-    adventure["bb4-adventure"] --> common
-    adventure --> sound
-    adventure --> ui
+    %% Major applications (transitive reduction)
+    astar --> games
+    optimization --> games
+    sound --> games
+    games --> sgf["bb4-sgf<br/><small>external</small>"]
     
-    aikido["bb4-aikido-app"] --> common
+    astar --> puzzles
+    optimization --> puzzles
+    sound --> puzzles
     
-    traffic["bb4-traffic-simulation"] --> common
-    traffic --> math
-    
-    colormixer["bb4-color-mixer"] --> common
-    colormixer --> ui
-    
-    %% bb4-gradle plugin usage (dashed)
-    gradle["bb4-gradle"]
-    gradle -.-> common
-    gradle -.-> math
-    gradle -.-> expression
-    gradle -.-> sound
-    gradle -.-> ui
-    gradle -.-> astar
-    gradle -.-> optimization
-    gradle -.-> imageproc
-    gradle -.-> shortestpaths
-    gradle -.-> qlearning
-    gradle -.-> games
-    gradle -.-> puzzles
-    gradle -.-> simulations
-    gradle -.-> adventure
-    gradle -.-> aikido
-    gradle -.-> experimentation
-    gradle -.-> traffic
-    gradle -.-> colormixer
+    expression --> simulations
+    optimization --> simulations
+    sound --> simulations
     
     classDef coreLib fill:#e1f5e1,stroke:#4caf50,stroke-width:2px
     classDef midLib fill:#e3f2fd,stroke:#2196f3,stroke-width:2px
     classDef app fill:#fff3e0,stroke:#ff9800,stroke-width:2px
-    classDef plugin fill:#f3e5f5,stroke:#9c27b0,stroke-width:2px,stroke-dasharray: 5 5
+    classDef plugin fill:#f3e5f5,stroke:#9c27b0,stroke-width:2px
+    classDef legendNode fill:#ffffff,stroke:#999999,stroke-width:1px
+    classDef external fill:#fce4ec,stroke:#c2185b,stroke-width:1px
     
     class common,math,expression,astar,qlearning coreLib
     class sound,ui,optimization,shortestpaths,imageproc midLib
     class games,puzzles,simulations,adventure,aikido,experimentation,traffic,colormixer app
-    class gradle,sgf plugin
+    class gradle plugin
+    class L1 coreLib
+    class L2 midLib
+    class L3 app
+    class L4,L5 legendNode
+    class sgf external
 ```
 
+**Legend:**
+- 🟢 **Green**: Core libraries (no bb4 dependencies)
+- 🔵 **Blue**: Mid-tier libraries (depend on core)
+- 🟠 **Orange**: Applications (end-user deliverables)
+- 🟣 **Purple**: Build infrastructure (bb4-gradle plugins)
+- 🔴 **Pink**: External published artifacts
+- **Solid arrow** (`A --> B`): B depends on A (B uses A)
+- **Dashed arrow**: Build-time dependency (bb4-gradle plugins)
+
+**Note:** Transitive edges are omitted from the diagram for readability. For example, `bb4-games` depends on `bb4-optimization`, which depends on `bb4-ui`, which depends on `bb4-common` and `bb4-math`, so the direct `bb4-games → bb4-common` and `bb4-games → bb4-math` edges are not shown. The table below lists all direct dependencies from build files.
+
 ### Dependency table
+
+The **Version** column shows each project's version. All dependencies listed are direct (declared in that project's build file).
 
 | Repository | Version | Direct bb4 Dependencies |
 |------------|---------|------------------------|
