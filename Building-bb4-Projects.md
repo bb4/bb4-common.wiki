@@ -175,6 +175,14 @@ graph TD
         sgf["bb4-sgf<br/><small>published artifact</small>"]
     end
     
+    subgraph legend["Legend"]
+        direction LR
+        L1["Core Library"] ~~~ L2["Mid-tier Library"]
+        L2 ~~~ L3["Application"]
+        L3 ~~~ L6["Build Infrastructure"]
+        L6 ~~~ L7["External"]
+    end
+    
     subgraph core["Core Libraries"]
         common["bb4-common"]
         math["bb4-math"]
@@ -200,15 +208,6 @@ graph TD
         experimentation["bb4-experimentation"]
         traffic["bb4-traffic-simulation"]
         colormixer["bb4-color-mixer"]
-    end
-    
-    subgraph legend["Legend"]
-        direction LR
-        L1["Core Library"] ~~~ L2["Mid-tier Library"]
-        L2 ~~~ L3["Application"]
-        L3 ~~~ L6["Build Infrastructure"]
-        L6 ~~~ L7["External"]
-        L4["dependency"] --> L5["dependent"]
     end
     
     %% bb4-gradle used by all projects (single dashed edge to represent this)
@@ -249,12 +248,11 @@ graph TD
     optimization --> simulations
     sound --> simulations
     
-    classDef coreLib fill:#e1f5e1,stroke:#4caf50,stroke-width:2px
-    classDef midLib fill:#e3f2fd,stroke:#2196f3,stroke-width:2px
-    classDef app fill:#fff3e0,stroke:#ff9800,stroke-width:2px
-    classDef plugin fill:#f3e5f5,stroke:#9c27b0,stroke-width:2px
-    classDef legendNode fill:#ffffff,stroke:#999999,stroke-width:1px
-    classDef external fill:#fce4ec,stroke:#c2185b,stroke-width:1px
+    classDef coreLib fill:#78B159,stroke:#5a8a42,stroke-width:2px,color:#fff
+    classDef midLib fill:#55ACEE,stroke:#3d8ac7,stroke-width:2px,color:#fff
+    classDef app fill:#F4900C,stroke:#c97209,stroke-width:2px,color:#fff
+    classDef plugin fill:#AA8ED6,stroke:#8669b8,stroke-width:2px,color:#fff
+    classDef external fill:#DD2E44,stroke:#b8243a,stroke-width:2px,color:#fff
     
     class common,math,expression,astar,qlearning coreLib
     class sound,ui,optimization,shortestpaths,imageproc midLib
@@ -264,21 +262,11 @@ graph TD
     class L1 coreLib
     class L2 midLib
     class L3 app
-    class L4,L5 legendNode
     class L6 plugin
     class L7 external
 ```
 
-**Legend:**
-- 🟩 Core libraries (no bb4 dependencies)
-- 🟦 Mid-tier libraries (depend on core)
-- 🟧 Applications (end-user deliverables)
-- 🟪 Build infrastructure (bb4-gradle plugins)
-- 🩷 External dependencies (published artifacts)
-- **Solid arrow** (`A --> B`): B depends on A (B uses A)
-- **Dashed arrow**: Build-time dependency (bb4-gradle plugins)
-
-**Note:** Transitive edges are omitted from the diagram for readability. For example, `bb4-games` depends on `bb4-optimization`, which depends on `bb4-ui`, which depends on `bb4-common` and `bb4-math`, so the direct `bb4-games → bb4-common` and `bb4-games → bb4-math` edges are not shown. The table below lists all direct dependencies from build files.
+**Note:** Arrows point from dependency to dependent (`A --> B` means B depends on A). Transitive edges are omitted from the diagram for readability. For example, `bb4-games` depends on `bb4-optimization`, which depends on `bb4-ui`, which depends on `bb4-common` and `bb4-math`, so the direct `bb4-games → bb4-common` and `bb4-games → bb4-math` edges are not shown. The table below lists all direct dependencies from build files.
 
 ### Dependency table
 
