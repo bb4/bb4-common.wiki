@@ -262,11 +262,10 @@ graph TD
 ```
 
 **Legend:**
-- 🟢 **Green**: Core libraries (no bb4 dependencies)
-- 🔵 **Blue**: Mid-tier libraries (depend on core)
-- 🟠 **Orange**: Applications (end-user deliverables)
-- 🟣 **Purple**: Build infrastructure (bb4-gradle plugins)
-- 🔴 **Pink**: External published artifacts
+- 🟩 Core libraries (no bb4 dependencies)
+- 🟦 Mid-tier libraries (depend on core)
+- 🟧 Applications (end-user deliverables)
+- 🟪 Build infrastructure (bb4-gradle plugins)
 - **Solid arrow** (`A --> B`): B depends on A (B uses A)
 - **Dashed arrow**: Build-time dependency (bb4-gradle plugins)
 
@@ -274,31 +273,28 @@ graph TD
 
 ### Dependency table
 
-The **Version** column shows each project's version. All dependencies listed are direct (declared in that project's build file).
+All dependencies listed are direct (declared in that project's `build.gradle`). The `bb4-` prefix is omitted in the dependencies column for brevity.
 
-| Repository | Version | Direct bb4 Dependencies |
-|------------|---------|------------------------|
-| **Core libraries** | | |
-| bb4-common | 3.0-SNAPSHOT | (none) |
-| bb4-math | 3.0-SNAPSHOT | (none) |
-| bb4-expression | 3.0-SNAPSHOT | (none) |
-| bb4-A-star | 3.0-SNAPSHOT | (none) |
-| bb4-Q-learning | 3.0-SNAPSHOT | (none) |
-| **Mid-tier libraries** | | |
-| bb4-sound | 3.0-SNAPSHOT | bb4-common |
-| bb4-ui | 3.0-SNAPSHOT | bb4-common, bb4-math |
-| bb4-optimization | 3.0-SNAPSHOT | bb4-common, bb4-math, bb4-ui |
-| bb4-shortest-paths | 3.0-SNAPSHOT | bb4-common, bb4-math |
-| bb4-imageproc | 3.0-SNAPSHOT | bb4-common, bb4-optimization, bb4-ui |
-| **Applications** | | |
-| bb4-games | 2.1-SNAPSHOT | bb4-A-star, bb4-common, bb4-math, bb4-optimization, bb4-sgf (1.1.3), bb4-sound, bb4-ui |
-| bb4-puzzles | 2.1 | bb4-A-star, bb4-common, bb4-math, bb4-optimization, bb4-sound, bb4-ui |
-| bb4-simulations | 2.1-SNAPSHOT | bb4-common, bb4-expression, bb4-math, bb4-optimization, bb4-sound, bb4-ui |
-| bb4-adventure | 2.1-SNAPSHOT | bb4-common, bb4-sound, bb4-ui |
-| bb4-aikido-app | 3.0-SNAPSHOT | bb4-common |
-| bb4-experimentation | 2.1-SNAPSHOT | bb4-common, bb4-math, bb4-sound, bb4-ui |
-| bb4-traffic-simulation | 2.0-SNAPSHOT | bb4-common, bb4-math |
-| bb4-color-mixer | 2.0-SNAPSHOT | bb4-common, bb4-ui |
+| Repository | Direct Dependencies |
+|------------|---------------------|
+| 🟩 bb4-common | (none) |
+| 🟩 bb4-math | (none) |
+| 🟩 bb4-expression | (none) |
+| 🟩 bb4-A-star | (none) |
+| 🟩 bb4-Q-learning | (none) |
+| 🟦 bb4-sound | common |
+| 🟦 bb4-ui | common, math |
+| 🟦 bb4-optimization | common, math, ui |
+| 🟦 bb4-shortest-paths | common, math |
+| 🟦 bb4-imageproc | common, optimization, ui |
+| 🟧 bb4-games | A-star, common, math, optimization, sgf (1.1.3), sound, ui |
+| 🟧 bb4-puzzles | A-star, common, math, optimization, sound, ui |
+| 🟧 bb4-simulations | common, expression, math, optimization, sound, ui |
+| 🟧 bb4-adventure | common, sound, ui |
+| 🟧 bb4-aikido-app | common |
+| 🟧 bb4-experimentation | common, math, sound, ui |
+| 🟧 bb4-traffic-simulation | common, math |
+| 🟧 bb4-color-mixer | common, ui |
 
 All modules are open-source on GitHub (<https://github.com/bb4>).
 
