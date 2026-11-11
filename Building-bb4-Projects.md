@@ -252,7 +252,7 @@ graph TD
     classDef midLib fill:#55ACEE,stroke:#3d8ac7,stroke-width:2px,color:#fff
     classDef app fill:#F4900C,stroke:#c97209,stroke-width:2px,color:#fff
     classDef plugin fill:#AA8ED6,stroke:#8669b8,stroke-width:2px,color:#fff
-    classDef external fill:#449E44,stroke:#33843a,stroke-width:2px,color:#fff
+    classDef external fill:#889E74,stroke:#66844a,stroke-width:2px,color:#fff
     
     class common,math,expression,astar,qlearning coreLib
     class sound,ui,optimization,shortestpaths,imageproc midLib
