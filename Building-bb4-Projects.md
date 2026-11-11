@@ -252,7 +252,7 @@ graph TD
     classDef midLib fill:#55ACEE,stroke:#3d8ac7,stroke-width:2px,color:#fff
     classDef app fill:#F4900C,stroke:#c97209,stroke-width:2px,color:#fff
     classDef plugin fill:#AA8ED6,stroke:#8669b8,stroke-width:2px,color:#fff
-    classDef external fill:#112E44,stroke:#00243a,stroke-width:2px,color:#fff
+    classDef external fill:#449E44,stroke:#33843a,stroke-width:2px,color:#fff
     
     class common,math,expression,astar,qlearning coreLib
     class sound,ui,optimization,shortestpaths,imageproc midLib
@@ -266,7 +266,7 @@ graph TD
     class L7 external
 ```
 
-**Note:** Arrows point from dependency to dependent (`A --> B` means B depends on A). Transitive edges are omitted from the diagram for readability. For example, `bb4-games` depends on `bb4-optimization`, which depends on `bb4-ui`, which depends on `bb4-common` and `bb4-math`, so the direct `bb4-games → bb4-common` and `bb4-games → bb4-math` edges are not shown. The table below lists all direct dependencies from build files.
+**Note:** Arrows point from dependency to dependent (`A --> B` means B depends on A). Transitive edges are omitted from the diagram for readability.
 
 ### Dependency table
 
