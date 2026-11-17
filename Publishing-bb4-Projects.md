@@ -133,8 +133,19 @@ supported keyserver it can reach.
 ## Release workflow
 
 Releases must be done **bottom-up** through the [dependency hierarchy](Building-bb4-Projects#dependency-hierarchy).
-Start with the most upstream repo (typically `bb4-gradle` itself if you're updating plugins),
-then work down to libraries that depend on it.
+
+**Do not start with `bb4-gradle` when library versions are changing.** That repo publishes the Gradle plugins *and* the `bb4-platform` / `bb4-catalog` artifacts, which pin versions of the published bb4 libraries (`bb4-common`, `bb4-math`, `bb4-xml`, `bb4-sound`, `bb4-ui`, and the rest) in [`gradle/libs.versions.toml`](https://github.com/bb4/bb4-gradle/blob/main/gradle/libs.versions.toml). Those library artifacts must already be on Maven Central before you bump the catalog pins and release `bb4-gradle`.
+
+Typical order for a coordinated release:
+
+1. **Core libraries** with no other bb4 library dependencies — e.g. `bb4-common`, `bb4-math`, `bb4-xml`, `bb4-expression`, `bb4-A-star` (any order among themselves).
+2. **Mid-tier libraries** that depend on those — e.g. `bb4-sound` (→ common), `bb4-ui` (→ common, math), then `bb4-optimization`, `bb4-shortest-paths`, `bb4-imageproc`, and so on.
+3. **`bb4-gradle`** — bump any updated library lines in `gradle/libs.versions.toml`, then publish plugins + platform + catalog.
+4. **Apps / remaining consumers** that need a new release (many apps are not published to Central).
+
+**Plugin-only `bb4-gradle` changes** (no library version pin bumps) can release `bb4-gradle` alone without waiting on library releases.
+
+Libraries can build and publish against a local sibling checkout of `bb4-gradle` via `includeBuild`, so you do not need a new Central release of the plugins before cutting library releases.
 
 ### Steps to release a single repo
 
