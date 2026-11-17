@@ -134,13 +134,35 @@ supported keyserver it can reach.
 
 Releases must be done **bottom-up** through the [dependency hierarchy](Building-bb4-Projects#dependency-hierarchy).
 
-**Do not start with `bb4-gradle` when library versions are changing.** That repo publishes the Gradle plugins *and* the `bb4-platform` / `bb4-catalog` artifacts, which pin versions of the published bb4 libraries (`bb4-common`, `bb4-math`, `bb4-xml`, `bb4-sound`, `bb4-ui`, and the rest) in [`gradle/libs.versions.toml`](https://github.com/bb4/bb4-gradle/blob/main/gradle/libs.versions.toml). Those library artifacts must already be on Maven Central before you bump the catalog pins and release `bb4-gradle`.
+### Three version tracks (do not conflate them)
+
+A coordinated release touches three different version lines. Opening the next development SNAPSHOT does **not** mean bumping all of them the same way:
+
+| Track | Where it lives | What it means | After releasing libraries at `3.0` |
+|---|---|---|---|
+| Plugin / platform / catalog artifact | `bb4-gradle/gradle.properties` → `version=` | Version of the Gradle plugins, `bb4-platform`, and `bb4-catalog` | Tag `3.0`, then bump to `3.1-SNAPSHOT` |
+| Each library’s own artifact | that repo’s `build.gradle` → `version=` | Version published for `bb4-common`, `bb4-math`, etc. | Tag `3.0`, then bump that repo to `3.1-SNAPSHOT` |
+| Catalog library pins | [`bb4-gradle/gradle/libs.versions.toml`](https://github.com/bb4/bb4-gradle/blob/main/gradle/libs.versions.toml) lines like `common = "…"`, `math = "…"` | **Last released** library coords that consumers resolve when sibling `includeBuild` is not available (CI, or a lone checkout) | **Leave them on `"3.0"`** |
+
+**Do not** change catalog pins to SNAPSHOTs after a release:
+
+```toml
+# Wrong — do not do this when opening 3.1-SNAPSHOT development
+common = "3.1-SNAPSHOT"
+math = "3.1-SNAPSHOT"
+```
+
+Those pins stay on the versions you just published (`common = "3.0"`, …). Local WIP still comes from sibling `includeBuild` substitution via `bb4.settings`. Bump a catalog pin only when that library has a **new release** on Central (e.g. `common = "3.0"` → `"3.1"`), as part of a later `bb4-gradle` release that republishes platform/catalog.
+
+The top of that toml also has `bb4-gradle = "0.0.0"`. That is a **placeholder**: build/publish rewrites it to the real `gradle.properties` version. Do not hand-edit it to `3.1-SNAPSHOT`.
+
+**Do not start with `bb4-gradle` when library versions are changing.** That repo publishes the Gradle plugins *and* the `bb4-platform` / `bb4-catalog` artifacts. Library artifacts must already be on Maven Central before you bump the catalog pins and release `bb4-gradle`.
 
 Typical order for a coordinated release:
 
 1. **Core libraries** with no other bb4 library dependencies — e.g. `bb4-common`, `bb4-math`, `bb4-xml`, `bb4-expression`, `bb4-A-star` (any order among themselves).
 2. **Mid-tier libraries** that depend on those — e.g. `bb4-sound` (→ common), `bb4-ui` (→ common, math), then `bb4-optimization`, `bb4-shortest-paths`, `bb4-imageproc`, and so on.
-3. **`bb4-gradle`** — bump any updated library lines in `gradle/libs.versions.toml`, then publish plugins + platform + catalog.
+3. **`bb4-gradle`** — set updated library pins in `gradle/libs.versions.toml` to the versions just published (e.g. `common = "3.0"`), then publish plugins + platform + catalog.
 4. **Apps / remaining consumers** that need a new release (many apps are not published to Central).
 
 **Plugin-only `bb4-gradle` changes** (no library version pin bumps) can release `bb4-gradle` alone without waiting on library releases.
@@ -149,24 +171,16 @@ Libraries can build and publish against a local sibling checkout of `bb4-gradle`
 
 ### Steps to release a single repo
 
-1. **Update version** — drop the `-SNAPSHOT` suffix from `version` in `build.gradle`:
+1. **Update version** — drop the `-SNAPSHOT` suffix from `version` in `build.gradle` (or `gradle.properties` for `bb4-gradle`):
    ```groovy
-   version = '2.1.0'  // was '2.1-SNAPSHOT'
+   version = '3.0'  // was '3.0-SNAPSHOT'
    ```
 
-2. **Update dependencies** (for downstream repos) — bump the plugin versions and any
-   `implementation 'com.barrybecker4:bb4-xxx:...'` dependencies to already-released versions
-   of upstream libraries:
-   ```groovy
-   plugins {
-       id 'com.barrybecker4.bb4.scala-library' version '2.1.0'
-       id 'com.barrybecker4.bb4.publish' version '2.1.0'
-   }
-   
-   dependencies {
-       implementation 'com.barrybecker4:bb4-common:2.1.0'
-   }
-   ```
+2. **Update dependencies** (for downstream repos) — point at already-released upstream versions.
+   Prefer catalog / settings pins over hard-coded coords:
+   - `settings.gradle`: `id 'com.barrybecker4.bb4.settings' version '<released-bb4-gradle>'`
+   - library deps via `bb4Libs.*` (versions come from the catalog pins above)
+   - only use hard-coded `implementation 'com.barrybecker4:bb4-xxx:…'` when temporarily overriding
 
 3. **Build locally** — verify everything compiles and tests pass:
    ```
@@ -189,9 +203,10 @@ Libraries can build and publish against a local sibling checkout of `bb4-gradle`
    
    Unlike a SNAPSHOT, a published release **cannot** be changed or removed.
 
-6. **Commit release and bump to the next SNAPSHOT** — order matters across repos.
+6. **Commit / tag the release, then open the next SNAPSHOT** — treat these as two phases. Order across repos still matters.
 
-   For **each repo you just released**, commit and tag the release version first:
+   #### 6a. Commit and tag the release (each repo you just published)
+
    ```
    git add build.gradle   # or gradle.properties for bb4-gradle
    git commit -m "Release 3.0"
@@ -199,13 +214,21 @@ Libraries can build and publish against a local sibling checkout of `bb4-gradle`
    git push origin master --tags   # main for bb4-gradle
    ```
 
-   Then move the whole set onto the next development SNAPSHOT. **Bump and publish `bb4-gradle` first; bump consumers last.** CI has no sibling `includeBuild`, so every consumer resolves `com.barrybecker4.bb4.settings` from Maven Central / snapshots. If a library pins `3.1-SNAPSHOT` before that plugin SNAPSHOT exists on Central, its CI fails with “could not find” / unresolved plugin.
+   If this coordinated release included new library versions, also release `bb4-gradle` with those
+   catalog pins set to the released versions (see overview step 3) before opening SNAPSHOTs.
 
-   | Order | Repo | What to change | When it is safe |
-   |---|---|---|---|
-   | 1 | `bb4-gradle` | `gradle.properties` → `version=3.1-SNAPSHOT`. Keep `gradle/libs.versions.toml` library pins on the versions you just released (e.g. `common = "3.0"`) until those libraries publish newer artifacts. | Immediately after the `bb4-gradle` release is tagged. Push to `main` and **wait for CI to finish publishing** the plugin SNAPSHOT. |
-   | 2 | Core / mid-tier libraries (`bb4-common`, `bb4-math`, `bb4-xml`, …) | (a) `settings.gradle` → `id 'com.barrybecker4.bb4.settings' version '3.1-SNAPSHOT'`; (b) project `version` in `build.gradle` → `3.1-SNAPSHOT`. Library coords still come from `bb4Libs.*` (catalog); do not reintroduce hard-coded `implementation '…:3.x'` unless you are temporarily overriding. | Only after step 1’s SNAPSHOT is on Central (CI green for `bb4-gradle`, or confirm under the snapshots repo). |
-   | 3 | Apps / other consumers | Same `settings.gradle` plugin pin bump (and their own `version` if they version the project). | Same as step 2. |
+   #### 6b. Open the next development SNAPSHOT
+
+   Bump **project / plugin** versions to the next SNAPSHOT. **Do not** rewrite catalog library pins
+   (`common`, `math`, `ui`, …) to `-SNAPSHOT` — leave them on the release you just published.
+
+   **Bump and publish `bb4-gradle` first; bump consumers last.** CI has no sibling `includeBuild`, so every consumer resolves `com.barrybecker4.bb4.settings` from Maven Central / snapshots. If a library pins `3.1-SNAPSHOT` before that plugin SNAPSHOT exists on Central, its CI fails with “could not find” / unresolved plugin.
+
+   | Order | Repo | What to change | What **not** to change | When it is safe |
+   |---|---|---|---|---|
+   | 1 | `bb4-gradle` | `gradle.properties` → `version=3.1-SNAPSHOT` | Library pins in `gradle/libs.versions.toml` — keep `common = "3.0"`, `math = "3.0"`, etc. Leave `bb4-gradle = "0.0.0"` alone (build rewrites it). | Immediately after the `bb4-gradle` release is tagged. Push to `main` and **wait for CI to finish publishing** the plugin SNAPSHOT. |
+   | 2 | Core / mid-tier libraries (`bb4-common`, `bb4-math`, `bb4-xml`, …) | (a) `settings.gradle` → `id 'com.barrybecker4.bb4.settings' version '3.1-SNAPSHOT'`; (b) project `version` in `build.gradle` → `3.1-SNAPSHOT` | Do not reintroduce hard-coded `implementation '…:3.x'` unless temporarily overriding. Do not edit `bb4-gradle`’s catalog pins from these repos. | Only after step 1’s SNAPSHOT is on Central (CI green for `bb4-gradle`, or confirm under the snapshots repo). |
+   | 3 | Apps / other consumers | Same `settings.gradle` plugin pin bump (and their own `version` if they version the project). | Same as step 2. | Same as step 2. |
 
    Example consumer `settings.gradle` pin (the line that must not race ahead of Central):
    ```groovy
@@ -218,6 +241,12 @@ Libraries can build and publish against a local sibling checkout of `bb4-gradle`
 
    **Do not** bump consumer plugin pins in the same push wave as `bb4-gradle`’s first SNAPSHOT publish — wait for the producer CI publish to succeed first.
 
+   #### 6c. Later: bump catalog pins only for new library releases
+
+   When libraries later publish a newer release (e.g. `3.1`), update the matching lines in
+   `bb4-gradle/gradle/libs.versions.toml` (`common = "3.1"`, …) and release `bb4-gradle` again so
+   `bb4-platform` / `bb4-catalog` advertise those versions. That is a catalog/platform release, not
+   part of opening the post-`3.0` SNAPSHOT wave in 6b.
 ## Working with SNAPSHOTs
 
 **Before** cutting a release, you'll typically work with `-SNAPSHOT` versions for day-to-day
