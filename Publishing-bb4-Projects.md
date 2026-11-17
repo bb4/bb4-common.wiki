@@ -12,7 +12,7 @@ The `com.barrybecker4.bb4.publish` Gradle plugin (from [bb4-gradle](https://gith
 handles Maven Central publishing, including:
 - Generating sources, javadoc, and scaladoc JARs
 - Signing artifacts for release builds
-- Publishing to the Central Portal's staging API
+- Uploading a signed deployment bundle via `./gradlew publishArtifacts` (Central Publisher API)
 
 ## One-time setup
 
@@ -173,41 +173,23 @@ Libraries can build and publish against a local sibling checkout of `bb4-gradle`
    ./gradlew clean build
    ```
 
-4. **Publish to staging** — upload artifacts to the Central Portal's staging API:
+4. **Publish** — one task stages a signed deployment bundle and uploads it via the Central Publisher API:
    ```
-   ./gradlew publish
+   ./gradlew publishArtifacts
    ```
-   
-   **Important**: This only uploads the artifacts. The deployment will **not** appear in the Portal
-   yet — you must complete the next step.
 
-5. **Promote staging to Portal** — from the **same machine/IP** you just published from, run:
-   ```bash
-   TOKEN_USER=$(grep -E '^ossrhToken=' "$HOME/.gradle/gradle.properties" | cut -d= -f2-)
-   TOKEN_PASS=$(grep -E '^ossrhTokenPassword=' "$HOME/.gradle/gradle.properties" | cut -d= -f2-)
-   AUTH=$(printf '%s:%s' "$TOKEN_USER" "$TOKEN_PASS" | base64 | tr -d '\n')
-   curl -sS -w "\nHTTP:%{http_code}\n" -X POST \
-     "https://ossrh-staging-api.central.sonatype.com/manual/upload/defaultRepository/com.barrybecker4?publishing_type=user_managed" \
-     -H "Authorization: Bearer ${AUTH}" \
-     -H "accept: */*" \
-     -d '' -4
-   ```
-   
-   Expect `HTTP:200`. This makes the deployment visible in the Portal UI.<br>
-   Note: the -4 param at the end is to make it use ipv4 instead of ipv6 because gradle used ipv4 when publishing.
+   Default `bb4.central.publishingType=AUTOMATIC` validates and releases without a Portal click or
+   promote curl. Use `-Pbb4.central.publishingType=USER_MANAGED` only if you want to review the
+   deployment at [central.sonatype.com/publishing](https://central.sonatype.com/publishing) and
+   click **Publish** yourself after it shows **VALIDATED**. If status is **FAILED**, see
+   [Troubleshooting](#troubleshooting) below.
 
-6. **Publish in Portal UI**:
-   - Go to [central.sonatype.com/publishing](https://central.sonatype.com/publishing)
-   - Refresh until your deployment shows status **VALIDATED**
-   - If status is **FAILED**, see [Troubleshooting](#troubleshooting) below
-   - Click **Publish**
-
-7. **Verify release is live** — wait roughly 2–10 minutes, then confirm the artifact appears at
+5. **Verify release is live** — wait roughly 10–30 minutes, then confirm the artifact appears at
    [search.maven.org](https://search.maven.org). Search for `com.barrybecker4:<artifact>:<version>`.
    
    Unlike a SNAPSHOT, a published release **cannot** be changed or removed.
 
-8. **Commit release and bump version** — commit the release version, tag it, then bump to the next development version:
+6. **Commit release and bump version** — commit the release version, tag it, then bump to the next development version:
    ```
    git add build.gradle
    git commit -m "Release 2.1.0"
@@ -232,8 +214,8 @@ development.
 
 ### Publishing a SNAPSHOT
 
-The same `./gradlew publish` command works for SNAPSHOTs, and they go to Central's snapshot
-repository. **No manual promotion step is needed** for SNAPSHOTs.
+The same `./gradlew publishArtifacts` command works for SNAPSHOTs; they deploy to Central's
+maven-snapshots repository (no Portal UI step).
 
 CI automatically publishes SNAPSHOTs on every push to `master` (see `.github/workflows/ci.yml`).
 
@@ -274,11 +256,6 @@ Something in `~/.gradle/gradle.properties` still points at the retired `oss.sona
 `s01.oss.sonatype.org` hosts. Remove those entries — bb4-gradle automatically uses the correct
 Central Portal URLs.
 
-### Deployment not appearing in Portal ("No Components Found")
-
-You skipped step 5 (the promote curl command). The staging API doesn't know when a deployment is
-"done" until you call the promote endpoint. Re-run the curl command from step 5.
-
 ### Deployment status shows FAILED
 
 1. Read the error details in the Portal UI at [central.sonatype.com/publishing](https://central.sonatype.com/publishing)
@@ -289,7 +266,7 @@ You skipped step 5 (the promote curl command). The staging API doesn't know when
    - Checksum mismatches
 3. **Drop** the failed deployment in the Portal UI
 4. Fix the issue locally
-5. Re-run `./gradlew clean build publish` and the promote curl
+5. Re-run `./gradlew clean build publishArtifacts`
 
 For detailed troubleshooting, see:
 [bb4-gradle/docs/publishing-sonatype.md](https://github.com/bb4/bb4-gradle/blob/main/docs/publishing-sonatype.md)
@@ -301,8 +278,8 @@ The `.github/workflows/ci.yml` workflow in each bb4 repo automatically:
 - Publishes SNAPSHOTs to Central on pushes to `master`
 - Notifies downstream repos to rebuild when a SNAPSHOT is published
 
-Release builds (non-SNAPSHOT versions) must still be published manually following the steps above,
-as they require the manual promotion step and Portal UI approval.
+Release builds (non-SNAPSHOT versions) must still be published manually with
+`./gradlew publishArtifacts` (credentials + GPG on your machine).
 
 ## Contact
 
