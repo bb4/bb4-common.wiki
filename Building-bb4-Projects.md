@@ -83,7 +83,7 @@ If you're developing on multiple bb4 libraries simultaneously and need to test c
 
 1. In the upstream library (e.g. `bb4-common`), while on a `-SNAPSHOT` version, run:
    ```
-   ./gradlew publish
+   ./gradlew publishArtifacts
    ```
    This uploads to the Central snapshots repo (`https://central.sonatype.com/repository/maven-snapshots/`), which the `bb4.base` plugin already configures for every consumer — so the downstream repo needs **no build-file change**.
 
