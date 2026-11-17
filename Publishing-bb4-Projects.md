@@ -189,23 +189,34 @@ Libraries can build and publish against a local sibling checkout of `bb4-gradle`
    
    Unlike a SNAPSHOT, a published release **cannot** be changed or removed.
 
-6. **Commit release and bump version** — commit the release version, tag it, then bump to the next development version:
+6. **Commit release and bump to the next SNAPSHOT** — order matters across repos.
+
+   For **each repo you just released**, commit and tag the release version first:
    ```
-   git add build.gradle
-   git commit -m "Release 2.1.0"
-   git tag v2.1.0
+   git add build.gradle   # or gradle.properties for bb4-gradle
+   git commit -m "Release 3.0"
+   git tag v3.0
+   git push origin master --tags   # main for bb4-gradle
    ```
-   
-   Now bump the version for the next development cycle. Edit `build.gradle`:
+
+   Then move the whole set onto the next development SNAPSHOT. **Bump and publish `bb4-gradle` first; bump consumers last.** CI has no sibling `includeBuild`, so every consumer resolves `com.barrybecker4.bb4.settings` from Maven Central / snapshots. If a library pins `3.1-SNAPSHOT` before that plugin SNAPSHOT exists on Central, its CI fails with “could not find” / unresolved plugin.
+
+   | Order | Repo | What to change | When it is safe |
+   |---|---|---|---|
+   | 1 | `bb4-gradle` | `gradle.properties` → `version=3.1-SNAPSHOT`. Keep `gradle/libs.versions.toml` library pins on the versions you just released (e.g. `common = "3.0"`) until those libraries publish newer artifacts. | Immediately after the `bb4-gradle` release is tagged. Push to `main` and **wait for CI to finish publishing** the plugin SNAPSHOT. |
+   | 2 | Core / mid-tier libraries (`bb4-common`, `bb4-math`, `bb4-xml`, …) | (a) `settings.gradle` → `id 'com.barrybecker4.bb4.settings' version '3.1-SNAPSHOT'`; (b) project `version` in `build.gradle` → `3.1-SNAPSHOT`. Library coords still come from `bb4Libs.*` (catalog); do not reintroduce hard-coded `implementation '…:3.x'` unless you are temporarily overriding. | Only after step 1’s SNAPSHOT is on Central (CI green for `bb4-gradle`, or confirm under the snapshots repo). |
+   | 3 | Apps / other consumers | Same `settings.gradle` plugin pin bump (and their own `version` if they version the project). | Same as step 2. |
+
+   Example consumer `settings.gradle` pin (the line that must not race ahead of Central):
    ```groovy
-   version = '2.2.0-SNAPSHOT'
+   plugins {
+       id 'com.barrybecker4.bb4.settings' version '3.1-SNAPSHOT'
+   }
    ```
-   
-   Commit and push both commits with tags:
-   ```
-   git commit -am "Bump version to 2.2.0-SNAPSHOT"
-   git push origin master --tags
-   ```
+
+   After `bb4-gradle` publishes a SNAPSHOT, CI should `repository_dispatch` downstream repos so they rebuild with `--refresh-dependencies`. If a consumer was already pointing at the new plugin SNAPSHOT and failed earlier, that dispatch (or a manual re-run) picks it up once the artifact exists.
+
+   **Do not** bump consumer plugin pins in the same push wave as `bb4-gradle`’s first SNAPSHOT publish — wait for the producer CI publish to succeed first.
 
 ## Working with SNAPSHOTs
 
